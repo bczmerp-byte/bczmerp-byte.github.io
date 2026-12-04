@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Financiero · BCZM Soluciones Contables</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311233d'/%3E%3Crect x='22' y='29' width='56' height='10' rx='5' fill='%23E0A526'/%3E%3Crect x='45' y='30' width='10' height='47' rx='3' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#11233d;--navy2:#1b3550;--gold:#d9a93f;--gold2:#e0a526;--ink:#0b1f33;--line:#dbe2ea;--soft:#f4f7fb;--yel:#fff6df;--green:#1e7a3c;--green2:#25945a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#eef2f7;color:var(--ink);font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 60px}
+header.top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--gold)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px}
+.lg{width:46px;height:46px;background:#fff;border-radius:12px;padding:5px;flex:none}
+.lg svg{width:100%;height:100%;display:block;border-radius:7px}
+.bn{font-weight:800;font-size:18px;letter-spacing:.3px}
+.bn small{display:block;color:#e6b94a;font-size:11px;font-weight:700;letter-spacing:2px}
+.ttl{margin-left:auto;text-align:right;font-size:12px;color:#cdd8e6}
+.ttl b{display:block;font-size:16px;color:#fff}
+.emp{background:#fff;border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:12px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.emp .f{display:flex;flex-direction:column;gap:3px}
+.emp label{font-size:11px;font-weight:700;color:#55657a}
+.emp input{border:1px solid var(--line);background:var(--yel);border-radius:7px;padding:7px 9px;font-size:13px;min-width:170px}
+.emp .allx{margin-left:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:9px 9px 0 0;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;color:#55657a}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:18px;display:none}
+.panel.on{display:block}
+h2{font-size:17px;color:var(--navy);margin-bottom:4px}
+.sub{color:#66788e;font-size:12.5px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:12px;font-weight:700;color:#44566c}
+.fld input,.fld select{border:1px solid var(--line);background:var(--yel);border-radius:7px;padding:9px;font-size:14px}
+.fld input[readonly]{background:#eef2f7;color:#30455f}
+.hint{font-size:11px;color:#8494a6}
+.res{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:14px;margin-top:6px}
+.res .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #d7dfe9;font-size:14px}
+.res .row:last-child{border:0}
+.res .row b{color:var(--navy)}
+.big{font-size:22px;font-weight:800;color:var(--navy)}
+.big.gold{color:#9a7314}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+th{background:var(--navy);color:#fff;font-weight:700}
+td:first-child,th:first-child,td.l{text-align:center}
+tr:nth-child(even) td{background:#f7fafd}
+tfoot td{font-weight:800;background:#f1e7cd!important}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.act{background:linear-gradient(90deg,var(--gold2),var(--gold));color:var(--navy);font-weight:800;border:0;border-radius:9px;padding:11px 18px;font-size:14px;cursor:pointer}
+button.xls{background:linear-gradient(90deg,var(--green2),var(--green));color:#fff;font-weight:800;border:0;border-radius:9px;padding:11px 18px;font-size:14px;cursor:pointer}
+button.ghost{background:#fff;border:1px solid var(--navy);color:var(--navy);font-weight:700;border-radius:9px;padding:11px 18px;cursor:pointer}
+.note{font-size:11.5px;color:#8494a6;margin-top:10px;line-height:1.5}
+.foot{margin-top:24px;text-align:center;font-size:12px;color:#66788e}
+.foot b{color:var(--navy)}
+.badge{display:inline-block;background:#e4f3e9;color:#1e7a3c;border:1px solid #1e7a3c;border-radius:20px;padding:3px 12px;font-size:11px;font-weight:800;letter-spacing:.5px}
+/* candado licencia */
+#lock{position:fixed;inset:0;background:rgba(11,31,51,.96);z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}
+#lock .card{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:28px;text-align:center;border-top:5px solid var(--gold)}
+#lock h3{color:var(--navy);font-size:20px;margin-bottom:6px}
+#lock p{color:#55657a;font-size:13px;margin-bottom:14px;line-height:1.5}
+#lock .eq{background:#f4f7fb;border:1px dashed var(--line);border-radius:8px;padding:8px;font-family:monospace;font-size:15px;color:var(--navy);margin-bottom:12px;user-select:all}
+#lock input{width:100%;border:1px solid var(--line);background:var(--yel);border-radius:8px;padding:11px;font-size:15px;text-align:center;letter-spacing:1px;margin-bottom:12px}
+#lock button{width:100%}
+@media(max-width:620px){.ttl{display:none}.emp input{min-width:130px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <span class="lg"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11233d"/><rect x="24" y="26.5" width="52" height="7" rx="3.5" fill="#E0A526"/><rect x="48.3" y="27" width="3.4" height="53" rx="1.7" fill="#fff"/><text x="28.5" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="27" letter-spacing="-1.5" fill="#fff">BC</text><text x="71.5" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="27" letter-spacing="-1.5" fill="#fff">ZM</text></svg></span>
+  <span class="bn">BCZM<small>SOLUCIONES CONTABLES</small></span>
+  <span class="ttl"><b>Simulador Financiero</b>Intereses · cuotas · moratorio SUNAT</span>
+</div></header>
+
+<div class="wrap">
+  <div class="emp">
+    <div class="f"><label>Empresa / Cliente</label><input id="eEmp" placeholder="Nombre o razón social"></div>
+    <div class="f"><label>RUC / DNI</label><input id="eRuc" placeholder="Opcional"></div>
+    <div class="f"><label>Preparado por</label><input id="ePrep" placeholder="Tu nombre"></div>
+    <div class="f"><label>Moneda</label><input id="eMon" value="S/"></div>
+    <div class="f allx"><label>&nbsp;</label><button class="xls" onclick="excelTodo()">⬇ Exportar todo a Excel</button></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <!-- INTERÉS SIMPLE -->
+  <section class="panel" data-p="simple">
+    <h2>Interés simple</h2><div class="sub">El interés se calcula siempre sobre el capital inicial.</div>
+    <div class="grid">
+      <div class="fld"><label>Capital</label><input id="s_cap" type="number" value="10000"></div>
+      <div class="fld"><label>Tasa</label><input id="s_tasa" type="number" step="0.0001" value="12"></div>
+      <div class="fld"><label>Tipo de tasa</label><select id="s_tt"><option value="anual">Anual (TEA/nominal)</option><option value="mensual">Mensual</option><option value="diaria">Diaria</option></select></div>
+      <div class="fld"><label>Fecha inicial</label><input id="s_f1" type="date"></div>
+      <div class="fld"><label>Fecha final</label><input id="s_f2" type="date"></div>
+      <div class="fld"><label>Días (editable)</label><input id="s_dias" type="number" value="360"></div>
+      <div class="fld"><label>Base de año</label><select id="s_base"><option value="360">360 días</option><option value="365">365 días</option></select></div>
+    </div>
+    <div class="res" id="s_res"></div>
+    <div class="btns"><button class="act" onclick="pdfSimple()">Descargar PDF</button><button class="xls" onclick="excelSimple()">Descargar Excel</button></div>
+  </section>
+
+  <!-- INTERÉS COMPUESTO -->
+  <section class="panel" data-p="comp">
+    <h2>Interés compuesto</h2><div class="sub">El interés se capitaliza (se suma al capital) en cada periodo.</div>
+    <div class="grid">
+      <div class="fld"><label>Capital</label><input id="c_cap" type="number" value="10000"></div>
+      <div class="fld"><label>Tasa efectiva anual (TEA) %</label><input id="c_tea" type="number" step="0.0001" value="12"></div>
+      <div class="fld"><label>Capitalización</label><select id="c_cap2"><option value="12">Mensual</option><option value="360">Diaria</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1">Anual</option></select></div>
+      <div class="fld"><label>Fecha inicial</label><input id="c_f1" type="date"></div>
+      <div class="fld"><label>Fecha final</label><input id="c_f2" type="date"></div>
+      <div class="fld"><label>Días (editable)</label><input id="c_dias" type="number" value="360"></div>
+    </div>
+    <div class="res" id="c_res"></div>
+    <div class="btns"><button class="act" onclick="pdfComp()">Descargar PDF</button><button class="xls" onclick="excelComp()">Descargar Excel</button></div>
+  </section>
+
+  <!-- CRONOGRAMA DE CUOTAS -->
+  <section class="panel" data-p="cuotas">
+    <h2>Préstamo · Cronograma de cuotas</h2><div class="sub">Método francés (cuota fija). Incluye interés, amortización y saldo.</div>
+    <div class="grid">
+      <div class="fld"><label>Monto del préstamo</label><input id="p_cap" type="number" value="12000"></div>
+      <div class="fld"><label>Tasa</label><input id="p_tasa" type="number" step="0.0001" value="24"></div>
+      <div class="fld"><label>Tipo de tasa</label><select id="p_tt"><option value="anual">TEA (anual)</option><option value="mensual">TEM (mensual)</option></select></div>
+      <div class="fld"><label>N° de cuotas (meses)</label><input id="p_n" type="number" value="12"></div>
+      <div class="fld"><label>Fecha 1ª cuota</label><input id="p_f1" type="date"></div>
+    </div>
+    <div class="res" id="p_res"></div>
+    <div style="overflow:auto"><table id="p_tbl"></table></div>
+    <div class="btns"><button class="act" onclick="pdfCuotas()">Descargar PDF</button><button class="xls" onclick="excelCuotas()">Descargar Excel</button></div>
+    <div class="note">La TCEA mostrada es referencial (solo tasa, sin comisiones ni seguros).</div>
+  </section>
+
+  <!-- MORATORIO SUNAT -->
+  <section class="panel" data-p="mora">
+    <h2>Interés moratorio SUNAT (TIM)</h2><div class="sub">Actualiza una deuda tributaria por los días de atraso.</div>
+    <div class="grid">
+      <div class="fld"><label>Tributo / deuda</label><input id="m_cap" type="number" value="1000"></div>
+      <div class="fld"><label>TIM mensual %</label><input id="m_tim" type="number" step="0.01" value="0.90"></div>
+      <div class="fld"><label>Fecha de vencimiento</label><input id="m_f1" type="date"></div>
+      <div class="fld"><label>Fecha de pago</label><input id="m_f2" type="date"></div>
+      <div class="fld"><label>Días de atraso (editable)</label><input id="m_dias" type="number" value="30"></div>
+    </div>
+    <div class="res" id="m_res"></div>
+    <div class="btns"><button class="act" onclick="pdfMora()">Descargar PDF</button><button class="xls" onclick="excelMora()">Descargar Excel</button></div>
+    <div class="note">TIM diaria = TIM mensual ÷ 30. Interés = deuda × TIM diaria × días. Verifica la TIM vigente en SUNAT.</div>
+  </section>
+
+  <!-- INTERÉS LEGAL -->
+  <section class="panel" data-p="legal">
+    <h2>Interés (tasa efectiva por fechas)</h2><div class="sub">Interés efectivo entre dos fechas con una tasa que tú defines (p. ej. interés legal laboral).</div>
+    <div class="grid">
+      <div class="fld"><label>Capital / monto adeudado</label><input id="l_cap" type="number" value="5000"></div>
+      <div class="fld"><label>Tasa efectiva anual %</label><input id="l_tea" type="number" step="0.0001" value="2.40"></div>
+      <div class="fld"><label>Fecha inicial</label><input id="l_f1" type="date"></div>
+      <div class="fld"><label>Fecha final</label><input id="l_f2" type="date"></div>
+      <div class="fld"><label>Días (editable)</label><input id="l_dias" type="number" value="360"></div>
+      <div class="fld"><label>Base de año</label><select id="l_base"><option value="360">360 días</option><option value="365">365 días</option></select></div>
+    </div>
+    <div class="res" id="l_res"></div>
+    <div class="btns"><button class="act" onclick="pdfLegal()">Descargar PDF</button><button class="xls" onclick="excelLegal()">Descargar Excel</button></div>
+  </section>
+
+  <!-- CONVERSIÓN DE TASAS -->
+  <section class="panel" data-p="tasas">
+    <h2>Conversión de tasas</h2><div class="sub">Pasa de una tasa a otra (efectivas y nominal).</div>
+    <div class="grid">
+      <div class="fld"><label>Tasa que conozco %</label><input id="t_val" type="number" step="0.0001" value="24"></div>
+      <div class="fld"><label>Es una tasa…</label><select id="t_tipo"><option value="tea">Efectiva anual (TEA)</option><option value="tem">Efectiva mensual (TEM)</option><option value="ted">Efectiva diaria (TED)</option><option value="nom">Nominal anual (TNA)</option></select></div>
+      <div class="fld" id="t_mwrap"><label>Capitalizaciones/año (si es nominal)</label><input id="t_m" type="number" value="12"></div>
+    </div>
+    <div class="res" id="t_res"></div>
+    <div class="btns"><button class="act" onclick="pdfTasas()">Descargar PDF</button><button class="xls" onclick="excelTasas()">Descargar Excel</button></div>
+  </section>
+
+  <div class="foot"><span class="badge" id="modoBadge">GRATIS</span><br><br>BCZM Soluciones Contables S.A.C. · WhatsApp 934 760 023 · bczm.erp@gmail.com · bczmerp-byte.github.io</div>
+</div>
+
+<!-- Candado de licencia (solo se muestra en MODO 'PAGO') -->
+<div id="lock"><div class="card">
+  <h3>🔒 Simulador Financiero BCZM</h3>
+  <p>Esta herramienta requiere licencia. Envía tu <b>código de equipo</b> por WhatsApp <b>934 760 023</b> y te enviamos la clave.</p>
+  <div class="eq" id="lockEq">—</div>
+  <input id="lockKey" placeholder="PEGA AQUÍ TU CLAVE" autocomplete="off">
+  <button class="act" onclick="activarLic()">Activar</button>
+  <p style="margin-top:12px;font-size:11px">La clave queda guardada en este navegador.</p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* ============================================================
+   CONFIGURACIÓN BCZM
+   Cambia MODO a 'PAGO' el día que quieras cobrar por el simulador.
+   'GRATIS' = libre para todos (no pide licencia).
+   'PAGO'   = muestra el candado y exige clave.
+   ============================================================ */
+const BCZM = {
+  MODO: 'GRATIS',                               // <-- 'GRATIS' o 'PAGO'
+  SECRETO: 'CAMBIA_ESTE_SECRETO_SIMULADOR_2026',// <-- tu secreto privado (cámbialo antes de cobrar)
+  PRODUCTO: 'SIMULADOR_FINANCIERO'
+};
+
+const $=id=>document.getElementById(id);
+
+/* ---------- Licencia (candado simple) ---------- */
+function idEquipo(){
+  let e=localStorage.getItem('bczm_eq');
+  if(!e){ e=''; const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for(let i=0;i<12;i++) e+=c[Math.floor(Math.random()*c.length)]; localStorage.setItem('bczm_eq',e); }
+  return e;
+}
+function hashHex(str){
+  let a=0x811c9dc5, b=0x1000193;
+  for(let i=0;i<str.length;i++){ a^=str.charCodeAt(i); a=Math.imul(a,b)>>>0; }
+  let c=0x2166136f;
+  for(let i=str.length-1;i>=0;i--){ c^=str.charCodeAt(i); c=Math.imul(c,0x5bd1e995)>>>0; }
+  return (a.toString(16).padStart(8,'0')+c.toString(16).padStart(8,'0')).toUpperCase();
+}
+function grupos(s){ return s.match(/.{1,4}/g).join('-'); }
+function claveEsperada(){ return grupos(hashHex(idEquipo()+'|'+BCZM.SECRETO+'|'+BCZM.PRODUCTO)); }
+function licenciaOK(){ if(BCZM.MODO!=='PAGO') return true; return localStorage.getItem('bczm_lic')===claveEsperada(); }
+function activarLic(){
+  const k=($('lockKey').value||'').trim().toUpperCase();
+  if(k===claveEsperada()){ localStorage.setItem('bczm_lic',k); $('lock').style.display='none'; }
+  else{ alert('Clave no válida para este equipo.'); }
+}
+function aplicarModo(){
+  $('modoBadge').textContent = BCZM.MODO==='PAGO' ? 'VERSIÓN CON LICENCIA' : 'GRATIS';
+  if(!licenciaOK()){ $('lockEq').textContent=idEquipo(); $('lock').style.display='flex'; }
+}
+/* Para generar la clave de un cliente (úsalo tú en privado, en la consola del navegador):
+   claveParaEquipo('CODIGO-DEL-CLIENTE')  */
+function claveParaEquipo(cod){ return grupos(hashHex(cod+'|'+BCZM.SECRETO+'|'+BCZM.PRODUCTO)); }
+
+const PANELS=[['simple','Interés simple'],['comp','Interés compuesto'],['cuotas','Cronograma de cuotas'],['mora','Moratorio SUNAT'],['legal','Interés por fechas'],['tasas','Conversión de tasas']];
+const tabsEl=$('tabs');
+PANELS.forEach(([p,n],i)=>{const b=document.createElement('div');b.className='tab'+(i==0?' on':'');b.textContent=n;b.onclick=()=>sel(p,b);tabsEl.appendChild(b);});
+function sel(p,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.dataset.p==p));localStorage.setItem('sim_tab',p);}
+document.querySelector('.panel[data-p="simple"]').classList.add('on');
+
+function num(id){const v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function fmt(x){return (x<0?'-':'')+Math.abs(x).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(x){return x.toLocaleString('es-PE',{minimumFractionDigits:4,maximumFractionDigits:6})+' %';}
+function mon(){return ($('eMon').value||'S/').trim();}
+function daysBetween(a,b){if(!a||!b)return null;const d=(new Date(b)-new Date(a))/86400000;return Math.round(d);}
+function hook(f1,f2,dias){const sync=()=>{const d=daysBetween($(f1).value,$(f2).value);if(d!==null){$(dias).value=d;}calcAll();};$(f1).addEventListener('change',sync);$(f2).addEventListener('change',sync);}
+
+// INTERÉS SIMPLE
+function calcSimple(){
+  const C=num('s_cap'),tasa=num('s_tasa')/100,tt=$('s_tt').value,dias=num('s_dias'),base=num('s_base');
+  let i_anual=tt=='anual'?tasa:tt=='mensual'?tasa*12:tasa*base; // diaria→anual
+  const i=i_anual*(dias/base);
+  const int=C*i, M=C+int;
+  $('s_res').innerHTML=`<div class="row"><span>Días / base</span><b>${dias} / ${base}</b></div>
+   <div class="row"><span>Interés del periodo</span><b>${mon()} ${fmt(int)}</b></div>
+   <div class="row"><span>Monto total</span><span class="big">${mon()} ${fmt(M)}</span></div>`;
+  return {C,dias,base,int,M,tasa:num('s_tasa'),tt};
+}
+// INTERÉS COMPUESTO
+function calcComp(){
+  const C=num('c_cap'),tea=num('c_tea')/100,m=num('c_cap2'),dias=num('c_dias');
+  const t=dias/360;
+  const M=C*Math.pow(1+tea,t);               // efectiva anual por tiempo
+  const im=Math.pow(1+tea,1/m)-1;            // tasa por periodo de capitalización
+  const int=M-C;
+  $('c_res').innerHTML=`<div class="row"><span>Tasa por periodo (${m==12?'mensual':m==360?'diaria':m+'/año'})</span><b>${pct(im*100)}</b></div>
+   <div class="row"><span>Tiempo (años)</span><b>${t.toLocaleString('es-PE',{maximumFractionDigits:4})}</b></div>
+   <div class="row"><span>Interés ganado</span><b>${mon()} ${fmt(int)}</b></div>
+   <div class="row"><span>Monto final</span><span class="big">${mon()} ${fmt(M)}</span></div>`;
+  return {C,tea:num('c_tea'),dias,M,int,im};
+}
+// CRONOGRAMA
+function calcCuotas(){
+  const C=num('p_cap'),tasa=num('p_tasa')/100,tt=$('p_tt').value,n=Math.max(1,Math.round(num('p_n')));
+  const tem=tt=='mensual'?tasa:Math.pow(1+tasa,1/12)-1;
+  const tea=Math.pow(1+tem,12)-1;
+  const cuota=tem===0?C/n:C*tem/(1-Math.pow(1+tem,-n));
+  let saldo=C,rows=[],rawRows=[],tInt=0,tAmort=0;
+  const f1=$('p_f1').value;let base=f1?new Date(f1):null;
+  for(let k=1;k<=n;k++){
+    const interes=saldo*tem, amort=cuota-interes; saldo=Math.max(0,saldo-amort);
+    tInt+=interes;tAmort+=amort;
+    let fecha='';if(base){const d=new Date(base);d.setMonth(d.getMonth()+(k-1));fecha=d.toLocaleDateString('es-PE');}
+    rows.push([k,fecha,fmt(cuota),fmt(interes),fmt(amort),fmt(saldo)]);
+    rawRows.push([k,fecha,cuota,interes,amort,saldo]);
+  }
+  $('p_res').innerHTML=`<div class="row"><span>TEM</span><b>${pct(tem*100)}</b></div>
+   <div class="row"><span>TCEA (referencial)</span><b>${pct(tea*100)}</b></div>
+   <div class="row"><span>Cuota mensual</span><span class="big gold">${mon()} ${fmt(cuota)}</span></div>
+   <div class="row"><span>Total intereses</span><b>${mon()} ${fmt(tInt)}</b></div>
+   <div class="row"><span>Total a pagar</span><b>${mon()} ${fmt(C+tInt)}</b></div>`;
+  let h='<thead><tr><th>N°</th><th>Fecha</th><th>Cuota</th><th>Interés</th><th>Amort.</th><th>Saldo</th></tr></thead><tbody>';
+  rows.forEach(r=>h+=`<tr><td class="l">${r[0]}</td><td class="l">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`);
+  h+=`</tbody><tfoot><tr><td colspan="2">TOTALES</td><td>${fmt(cuota*n)}</td><td>${fmt(tInt)}</td><td>${fmt(tAmort)}</td><td>0.00</td></tr></tfoot>`;
+  $('p_tbl').innerHTML=h;
+  return {C,tem,tea,cuota,n,tInt,tAmort,rows,rawRows};
+}
+// MORATORIO SUNAT
+function calcMora(){
+  const C=num('m_cap'),timM=num('m_tim')/100,dias=num('m_dias');
+  const timD=timM/30;const factor=timD*dias;const int=C*factor;const M=C+int;
+  $('m_res').innerHTML=`<div class="row"><span>TIM diaria</span><b>${pct(timD*100)}</b></div>
+   <div class="row"><span>Días de atraso</span><b>${dias}</b></div>
+   <div class="row"><span>Interés moratorio</span><b>${mon()} ${fmt(int)}</b></div>
+   <div class="row"><span>Deuda actualizada</span><span class="big">${mon()} ${fmt(M)}</span></div>`;
+  return {C,timM:num('m_tim'),dias,int,M};
+}
+// LEGAL / POR FECHAS
+function calcLegal(){
+  const C=num('l_cap'),tea=num('l_tea')/100,dias=num('l_dias'),base=num('l_base');
+  const factor=Math.pow(1+tea,dias/base)-1;const int=C*factor;const M=C+int;
+  $('l_res').innerHTML=`<div class="row"><span>Factor acumulado</span><b>${(factor*100).toLocaleString('es-PE',{maximumFractionDigits:6})} %</b></div>
+   <div class="row"><span>Días / base</span><b>${dias} / ${base}</b></div>
+   <div class="row"><span>Interés</span><b>${mon()} ${fmt(int)}</b></div>
+   <div class="row"><span>Monto actualizado</span><span class="big">${mon()} ${fmt(M)}</span></div>`;
+  return {C,tea:num('l_tea'),dias,base,int,M};
+}
+// CONVERSIÓN
+function calcTasas(){
+  const v=num('t_val')/100,tipo=$('t_tipo').value,m=Math.max(1,num('t_m'));
+  let tea;
+  if(tipo=='tea')tea=v; else if(tipo=='tem')tea=Math.pow(1+v,12)-1; else if(tipo=='ted')tea=Math.pow(1+v,360)-1; else tea=Math.pow(1+v/m,m)-1;
+  const tem=Math.pow(1+tea,1/12)-1, ted=Math.pow(1+tea,1/360)-1, tna=(Math.pow(1+tea,1/m)-1)*m;
+  $('t_mwrap').style.display=tipo=='nom'?'flex':'flex';
+  $('t_res').innerHTML=`<div class="row"><span>TEA · Efectiva anual</span><b>${pct(tea*100)}</b></div>
+   <div class="row"><span>TEM · Efectiva mensual</span><b>${pct(tem*100)}</b></div>
+   <div class="row"><span>TED · Efectiva diaria</span><b>${pct(ted*100)}</b></div>
+   <div class="row"><span>TNA · Nominal anual (${m}/año)</span><b>${pct(tna*100)}</b></div>`;
+  return {tea,tem,ted,tna,m};
+}
+function calcAll(){try{calcSimple();calcComp();calcCuotas();calcMora();calcLegal();calcTasas();persistir();}catch(e){}}
+
+// ---------- PDF ----------
+function pdfHead(doc,titulo){
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFillColor(17,35,61);doc.rect(0,0,W,70,'F');
+  doc.setFillColor(224,165,38);doc.rect(0,70,W,4,'F');
+  // logo
+  doc.setFillColor(255,255,255);doc.roundedRect(30,16,40,40,6,6,'F');
+  doc.setFillColor(224,165,38);doc.rect(38,27,24,4,'F');
+  doc.setFillColor(255,255,255);doc.rect(49,27.5,4,22,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);
+  doc.text('BC',44,41,{align:'center'});doc.text('ZM',56,41,{align:'center'});
+  doc.setFontSize(16);doc.text('BCZM Soluciones Contables',84,34);
+  doc.setFontSize(10);doc.setTextColor(224,183,74);doc.text(titulo.toUpperCase(),84,48);
+  doc.setTextColor(60,60,60);
+  const emp=$('eEmp').value||'—',ruc=$('eRuc').value||'',prep=$('ePrep').value||'';
+  const hoy=new Date().toLocaleDateString('es-PE');
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);
+  let y=90;
+  doc.text(`Empresa / Cliente: ${emp}${ruc?'   RUC/DNI: '+ruc:''}`,30,y);y+=14;
+  doc.text(`Preparado por: ${prep||'—'}`,30,y);doc.text(`Fecha: ${hoy}`,W-30,y,{align:'right'});
+  return y+16;
+}
+function pdfRows(doc,y,rows){
+  const W=doc.internal.pageSize.getWidth();
+  doc.setDrawColor(219,226,234);
+  rows.forEach(([k,v,big])=>{
+    doc.setFillColor(244,247,251);if(big){doc.setFillColor(241,231,205);}
+    doc.rect(30,y,W-60,big?24:20,'F');
+    doc.setTextColor(60,72,90);doc.setFont('helvetica','normal');doc.setFontSize(big?12:10);
+    doc.text(k,38,y+(big?16:14));
+    doc.setTextColor(17,35,61);doc.setFont('helvetica','bold');doc.setFontSize(big?14:10.5);
+    doc.text(v,W-38,y+(big?16:14),{align:'right'});
+    y+=(big?24:20)+4;
+  });
+  return y;
+}
+function pdfFoot(doc){
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  doc.setDrawColor(219,226,234);doc.line(30,H-40,W-30,H-40);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(100,120,142);
+  doc.text('BCZM Soluciones Contables S.A.C. · WhatsApp 934 760 023 · bczm.erp@gmail.com · bczmerp-byte.github.io',W/2,H-26,{align:'center'});
+  doc.setFontSize(7.5);doc.setTextColor(150,160,172);
+  doc.text('Cálculo referencial. Verifica tasas y plazos vigentes antes de usarlo oficialmente.',W/2,H-16,{align:'center'});
+}
+function newDoc(){const {jsPDF}=window.jspdf;return new jsPDF({unit:'pt',format:'a4'});}
+function save(doc,name){doc.save(name);}
+const M=()=>mon();
+
+function pdfSimple(){const r=calcSimple();const doc=newDoc();let y=pdfHead(doc,'Interés simple');
+  y=pdfRows(doc,y,[['Capital',`${M()} ${fmt(r.C)}`],['Tasa',`${r.tasa} % ${r.tt}`],['Días / base',`${r.dias} / ${r.base}`],['Interés del periodo',`${M()} ${fmt(r.int)}`],['Monto total',`${M()} ${fmt(r.M)}`,true]]);pdfFoot(doc);save(doc,'Interes_simple_BCZM.pdf');}
+function pdfComp(){const r=calcComp();const doc=newDoc();let y=pdfHead(doc,'Interés compuesto');
+  y=pdfRows(doc,y,[['Capital',`${M()} ${fmt(r.C)}`],['TEA',`${r.tea} %`],['Tasa por periodo',pct(r.im*100)],['Días',`${r.dias}`],['Interés ganado',`${M()} ${fmt(r.int)}`],['Monto final',`${M()} ${fmt(r.M)}`,true]]);pdfFoot(doc);save(doc,'Interes_compuesto_BCZM.pdf');}
+function pdfMora(){const r=calcMora();const doc=newDoc();let y=pdfHead(doc,'Interés moratorio SUNAT');
+  y=pdfRows(doc,y,[['Tributo / deuda',`${M()} ${fmt(r.C)}`],['TIM mensual',`${r.timM} %`],['Días de atraso',`${r.dias}`],['Interés moratorio',`${M()} ${fmt(r.int)}`],['Deuda actualizada',`${M()} ${fmt(r.M)}`,true]]);pdfFoot(doc);save(doc,'Moratorio_SUNAT_BCZM.pdf');}
+function pdfLegal(){const r=calcLegal();const doc=newDoc();let y=pdfHead(doc,'Interés por fechas');
+  y=pdfRows(doc,y,[['Capital',`${M()} ${fmt(r.C)}`],['Tasa efectiva anual',`${r.tea} %`],['Días / base',`${r.dias} / ${r.base}`],['Interés',`${M()} ${fmt(r.int)}`],['Monto actualizado',`${M()} ${fmt(r.M)}`,true]]);pdfFoot(doc);save(doc,'Interes_por_fechas_BCZM.pdf');}
+function pdfTasas(){const r=calcTasas();const doc=newDoc();let y=pdfHead(doc,'Conversión de tasas');
+  y=pdfRows(doc,y,[['TEA · Efectiva anual',pct(r.tea*100)],['TEM · Efectiva mensual',pct(r.tem*100)],['TED · Efectiva diaria',pct(r.ted*100)],['TNA · Nominal anual',pct(r.tna*100),true]]);pdfFoot(doc);save(doc,'Conversion_tasas_BCZM.pdf');}
+function pdfCuotas(){const r=calcCuotas();const doc=newDoc();let y=pdfHead(doc,'Cronograma de cuotas');
+  y=pdfRows(doc,y,[['Monto del préstamo',`${M()} ${fmt(r.C)}`],['TEM',pct(r.tem*100)],['TCEA (ref.)',pct(r.tea*100)],['Cuota mensual',`${M()} ${fmt(r.cuota)}`,true]]);
+  doc.autoTable({startY:y+4,head:[['N°','Fecha','Cuota','Interés','Amort.','Saldo']],body:r.rows,
+    styles:{fontSize:8,cellPadding:3,halign:'right'},headStyles:{fillColor:[17,35,61],textColor:255,halign:'center'},
+    columnStyles:{0:{halign:'center'},1:{halign:'center'}},alternateRowStyles:{fillColor:[247,250,253]},margin:{left:30,right:30},
+    foot:[['','TOTALES',fmt(r.cuota*r.n),fmt(r.tInt),fmt(r.C),'0.00']],footStyles:{fillColor:[241,231,205],textColor:[17,35,61],halign:'right',fontStyle:'bold'}});
+  pdfFoot(doc);save(doc,'Cronograma_cuotas_BCZM.pdf');}
+
+// ---------- EXCEL ----------
+function cabeceraAOA(titulo){
+  return [
+    ['BCZM SOLUCIONES CONTABLES'],
+    [titulo],
+    [],
+    ['Empresa / Cliente', $('eEmp').value||'—', '', 'RUC / DNI', $('eRuc').value||''],
+    ['Preparado por', $('ePrep').value||'—', '', 'Fecha', new Date().toLocaleDateString('es-PE')],
+    ['Moneda', mon()],
+    []
+  ];
+}
+function hojaDesde(titulo, filas, tabla){
+  const aoa=cabeceraAOA(titulo);
+  filas.forEach(f=>aoa.push(f));
+  if(tabla){ aoa.push([]); aoa.push(tabla.head); tabla.body.forEach(r=>aoa.push(r)); }
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  // formato de números a 2 decimales
+  const rango=XLSX.utils.decode_range(ws['!ref']);
+  for(let R=rango.s.r;R<=rango.e.r;R++){
+    for(let Cc=rango.s.c;Cc<=rango.e.c;Cc++){
+      const cel=ws[XLSX.utils.encode_cell({r:R,c:Cc})];
+      if(cel && typeof cel.v==='number'){ cel.z='#,##0.00'; cel.t='n'; }
+    }
+  }
+  ws['!cols']=[{wch:30},{wch:16},{wch:4},{wch:16},{wch:16},{wch:16}];
+  return ws;
+}
+function bajarLibro(hojas, archivo){
+  const wb=XLSX.utils.book_new();
+  hojas.forEach(([ws,nombre])=>XLSX.utils.book_append_sheet(wb, ws, nombre.substring(0,31)));
+  XLSX.writeFile(wb, archivo);
+}
+// definiciones reutilizables de filas por módulo
+const FIL={
+  simple:r=>[['Capital',r.C],['Tasa (%)',r.tasa],['Tipo de tasa',r.tt],['Días',r.dias],['Base de año',r.base],['Interés del periodo',r.int],['MONTO TOTAL',r.M]],
+  comp:r=>[['Capital',r.C],['TEA (%)',r.tea],['Días',r.dias],['Interés ganado',r.int],['MONTO FINAL',r.M]],
+  mora:r=>[['Tributo / deuda',r.C],['TIM mensual (%)',r.timM],['Días de atraso',r.dias],['Interés moratorio',r.int],['DEUDA ACTUALIZADA',r.M]],
+  legal:r=>[['Capital',r.C],['Tasa efectiva anual (%)',r.tea],['Días',r.dias],['Base de año',r.base],['Interés',r.int],['MONTO ACTUALIZADO',r.M]],
+  tasas:r=>[['TEA · Efectiva anual (%)',+(r.tea*100).toFixed(6)],['TEM · Efectiva mensual (%)',+(r.tem*100).toFixed(6)],['TED · Efectiva diaria (%)',+(r.ted*100).toFixed(6)],['TNA · Nominal anual (%)',+(r.tna*100).toFixed(6)]]
+};
+function tablaCuotas(r){
+  return {head:['N°','Fecha','Cuota','Interés','Amortización','Saldo'], body:r.rawRows};
+}
+
+</script>
+<script>
+function excelSimple(){ expOne('INTERÉS SIMPLE', FIL.simple(calcSimple()), 'Interes_simple_BCZM.xlsx'); }
+function excelComp(){   expOne('INTERÉS COMPUESTO', FIL.comp(calcComp()), 'Interes_compuesto_BCZM.xlsx'); }
+function excelMora(){   expOne('MORATORIO SUNAT', FIL.mora(calcMora()), 'Moratorio_SUNAT_BCZM.xlsx'); }
+function excelLegal(){  expOne('INTERÉS POR FECHAS', FIL.legal(calcLegal()), 'Interes_por_fechas_BCZM.xlsx'); }
+function excelTasas(){  expOne('CONVERSIÓN DE TASAS', FIL.tasas(calcTasas()), 'Conversion_tasas_BCZM.xlsx'); }
+function excelCuotas(){ const r=calcCuotas(); expOne('CRONOGRAMA DE CUOTAS',
+    [['Monto del préstamo',r.C],['TEM (%)',+(r.tem*100).toFixed(6)],['TCEA ref. (%)',+(r.tea*100).toFixed(6)],['Cuota mensual',r.cuota],['Total intereses',r.tInt],['TOTAL A PAGAR',r.C+r.tInt]],
+    'Cronograma_cuotas_BCZM.xlsx', tablaCuotas(r)); }
+function expOne(titulo, filas, archivo, tabla){ bajarLibro([[hojaDesde(titulo, filas, tabla), titulo]], archivo); }
+
+function excelTodo(){
+  const hojas=[
+    [hojaDesde('INTERÉS SIMPLE', FIL.simple(calcSimple())), 'Interés simple'],
+    [hojaDesde('INTERÉS COMPUESTO', FIL.comp(calcComp())), 'Interés compuesto'],
+    [hojaDesde('CRONOGRAMA DE CUOTAS',
+       (r=>[['Monto del préstamo',r.C],['TEM (%)',+(r.tem*100).toFixed(6)],['TCEA ref. (%)',+(r.tea*100).toFixed(6)],['Cuota mensual',r.cuota],['Total intereses',r.tInt],['TOTAL A PAGAR',r.C+r.tInt]])(calcCuotas()),
+       tablaCuotas(calcCuotas())), 'Cronograma cuotas'],
+    [hojaDesde('MORATORIO SUNAT', FIL.mora(calcMora())), 'Moratorio SUNAT'],
+    [hojaDesde('INTERÉS POR FECHAS', FIL.legal(calcLegal())), 'Interés por fechas'],
+    [hojaDesde('CONVERSIÓN DE TASAS', FIL.tasas(calcTasas())), 'Conversión tasas'],
+  ];
+  bajarLibro(hojas, 'Simulador_Financiero_BCZM.xlsx');
+}
+
+/* ---------- persistencia de datos en el navegador ---------- */
+function persistir(){ document.querySelectorAll('input,select').forEach(e=>{ if(e.id) localStorage.setItem('sim_'+e.id, e.value); }); }
+function restaurar(){ document.querySelectorAll('input,select').forEach(e=>{ if(e.id){ const v=localStorage.getItem('sim_'+e.id); if(v!==null && v!=='') e.value=v; } }); }
+
+// init
+(function(){
+  aplicarModo();
+  const t=new Date().toISOString().slice(0,10);['s_f1','c_f1','m_f1','l_f1','p_f1'].forEach(id=>{ if($(id)) $(id).value=t; });
+  restaurar();
+  const tab=localStorage.getItem('sim_tab');
+  if(tab){ const b=[...document.querySelectorAll('.tab')].find(x=>x.textContent===(PANELS.find(p=>p[0]===tab)||[])[1]); if(b) sel(tab,b); }
+  hook('s_f1','s_f2','s_dias');hook('c_f1','c_f2','c_dias');hook('m_f1','m_f2','m_dias');hook('l_f1','l_f2','l_dias');
+  $('p_f1').addEventListener('change',calcAll);
+  document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calcAll));
+  calcAll();
+})();
+</script>
+</body>
+</html>
