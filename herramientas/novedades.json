@@ -3,6 +3,11 @@
  "items": [
   {
    "fecha": "2026-12-05",
+   "texto": "Nueva: Calculadora de liquidación de beneficios sociales, gratis",
+   "link": "liquidacion.html"
+  },
+  {
+   "fecha": "2026-12-05",
    "texto": "Nuevas: Calculadora de CTS y de Renta de 5.ª categoría, gratis",
    "link": "cts.html"
   },
