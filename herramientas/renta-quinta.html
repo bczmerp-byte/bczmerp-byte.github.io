@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Renta de 5ta Categoría 2026 (Perú) · BCZM</title>
+<meta name="description" content="Calcula la retención de renta de 5ta categoría 2026: deducción de 7 UIT y escala 8/14/17/20/30%. Impuesto anual y retención mensual aproximada. Gratis.">
+<link rel="canonical" href="https://bczmerp-byte.github.io/herramientas/renta-quinta.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Renta de 5ta 2026 · BCZM"><meta property="og:description" content="Calcula la retención de renta de 5ta categoría 2026: deducción de 7 UIT y escala 8/14/17/20/30%. Impuesto anual y retención mensual aproximada. Gratis.">
+<meta property="og:image" content="https://bczmerp-byte.github.io/og.png"><meta property="og:url" content="https://bczmerp-byte.github.io/herramientas/renta-quinta.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0B1F33"><link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#0B1F33;background:#F4F6F9}
+header.top{background:#0B1F33;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30}
+header.top .b{font:800 18px Sora} header.top a.back{color:#C7D2DF;text-decoration:none;font-size:14px;margin-left:auto}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 30px/1.15 Sora;margin-bottom:6px} .lead{color:#5B6573;margin-bottom:22px;max-width:680px}
+.card{background:#fff;border:1px solid #E7ECF2;border-radius:16px;padding:22px;box-shadow:0 2px 14px rgba(11,31,51,.04)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px} @media(max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px;color:#334}
+input,select{width:100%;padding:11px 12px;border:1.5px solid #DEE3EA;border-radius:10px;font:15px 'IBM Plex Sans';background:#FBFCFE}
+input:focus,select:focus{outline:none;border-color:#E0A526}
+.chk{display:flex;align-items:center;gap:9px;margin-top:26px} .chk input{width:auto}
+.hint{font-size:12px;color:#8A96A6;margin-top:4px}
+.res{margin-top:22px;background:#0B1F33;color:#fff;border-radius:16px;padding:22px}
+.res .r{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.res .r:last-child{border:0} .res .r span{color:#AEBED0;font-size:14px} .res .r b{font-weight:600}
+.res .big{color:#E0A526;font:800 30px Sora}
+.note{font-size:12.5px;color:#5B6573;margin-top:14px;line-height:1.55}
+.links{margin-top:22px;font-size:14px}.links a{color:#0B1F33;font-weight:600}
+.wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:20}
+.foot{text-align:center;color:#8A96A6;font-size:13px;margin-top:30px} .foot a{color:#5B6573}
+</style></head>
+<body>
+<header class="top"><svg viewBox="0 0 100 100" width="34" height="34" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11233d"/><rect x="24" y="26.5" width="52" height="7" rx="3.5" fill="#E0A526"/><rect x="48.3" y="27" width="3.4" height="53" rx="1.7" fill="#fff"/><text x="28.5" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="27" fill="#fff">BC</text><text x="71.5" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="27" fill="#fff">ZM</text></svg><span class="b">BCZM</span><a class="back" href="index.html">← Herramientas</a></header>
+<div class="wrap">
+<h1>Calculadora de Renta de 5.ª Categoría</h1>
+<p class="lead">Estima el impuesto anual y la retención mensual de un trabajador en planilla, con la deducción de 7 UIT y la escala progresiva 2026. Referencial.</p>
+<div class="card">
+<div class="grid">
+  <div><label>Sueldo bruto mensual (S/)</label><input id="sueldo" type="number" value="3000" min="0"></div>
+  <div><label>Otros ingresos del año (bonos, utilidades) (S/)</label><input id="otros" type="number" value="0" min="0"></div>
+  <div class="chk"><input id="grat" type="checkbox" checked><label style="margin:0">Recibe 2 gratificaciones al año (14 sueldos)</label></div>
+  <div class="chk"><input id="bono9" type="checkbox"><label style="margin:0">Sumar bonificación extraordinaria 9% de gratis</label></div>
+</div>
+<div class="res" id="res"></div>
+<div class="compartir" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px"><span style="color:#5B6573;font-size:14px;font-weight:600">Compartir:</span><a id="shWa" target="_blank" rel="noopener" style="background:#25D366;color:#fff;font-weight:700;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">WhatsApp</a><a id="shFb" target="_blank" rel="noopener" style="background:#1877F2;color:#fff;font-weight:700;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">Facebook</a><button id="shCopy" style="background:#fff;border:1.5px solid #DEE3EA;color:#0B1F33;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px">Copiar enlace</button></div><script>(function(){var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);var w=document.getElementById("shWa");if(w)w.href="https://wa.me/?text="+t+"%20"+u;var f=document.getElementById("shFb");if(f)f.href="https://www.facebook.com/sharer/sharer.php?u="+u;var c=document.getElementById("shCopy");if(c)c.onclick=function(){navigator.clipboard.writeText(location.href).then(function(){c.textContent="\u00a1Copiado!";setTimeout(function(){c.textContent="Copiar enlace"},1500)})};})();</script>
+<p class="note">Escala anual 2026 sobre la renta neta (ingreso anual − 7 UIT): hasta 5 UIT 8%, 5–20 UIT 14%, 20–35 UIT 17%, 35–45 UIT 20%, más de 45 UIT 30% (UIT 2026 = S/ 5,500). La <b>retención mensual real</b> la calcula SUNAT con un método que reparte el impuesto a lo largo del año, por lo que puede variar mes a mes. No incluye la deducción adicional de hasta 3 UIT por gastos (recibos, alquiler, etc.). Cálculo referencial.</p>
+</div>
+<p class="links">¿Necesitas calcular otra cosa? <a href="index.html#gratis">Mira todas las calculadoras gratis</a> o <a href="precios.html">revisa los planes</a>.</p>
+<p class="foot">Hecha por <a href="https://bczmerp-byte.github.io">BCZM Soluciones Contables</a> · <a href="index.html">Más herramientas</a></p>
+</div>
+<a class="wa" href="https://wa.me/51934760023?text=Hola%2C%20vi%20la%20calculadora%20de%20renta%20de%205ta%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.957zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.148-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+<script>
+var $=function(i){return document.getElementById(i)};var N=function(i){var v=parseFloat($(i).value);return isNaN(v)?0:v};
+function f(n){return n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var UIT=5500;
+function calc(){
+  var sueldo=N('sueldo'), otros=N('otros'), sueldos=$('grat').checked?14:12;
+  var anual=sueldo*sueldos+otros;
+  if($('bono9').checked && $('grat').checked){ anual += (sueldo*2)*0.09; }
+  var ded=7*UIT; // 38 500
+  var neta=Math.max(0, anual-ded);
+  var tr=[[5*UIT,0.08],[15*UIT,0.14],[15*UIT,0.17],[10*UIT,0.20],[1e12,0.30]];
+  var rest=neta, imp=0, i;
+  for(i=0;i<tr.length;i++){var tramo=Math.min(rest,tr[i][0]); if(tramo<=0)break; imp+=tramo*tr[i][1]; rest-=tramo;}
+  var ret=imp/12, tef=anual>0?imp/anual:0;
+  var h='';
+  h+='<div class="r"><span>Ingreso anual proyectado</span><b>S/ '+f(anual)+'</b></div>';
+  h+='<div class="r"><span>Deducción 7 UIT (UIT S/ 5,500)</span><b>− S/ '+f(ded)+'</b></div>';
+  h+='<div class="r"><span>Renta neta imponible</span><b>S/ '+f(neta)+'</b></div>';
+  h+='<div class="r"><span>Impuesto anual (5.ª)</span><b>S/ '+f(imp)+'</b></div>';
+  h+='<div class="r"><span>Tasa efectiva</span><b>'+(tef*100).toFixed(1)+'%</b></div>';
+  h+='<div class="r"><span>Retención mensual aprox.</span><span class="big">S/ '+f(ret)+'</span></div>';
+  $('res').innerHTML=h;
+}
+['sueldo','otros','grat','bono9'].forEach(function(i){var e=$(i);if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}});
+calc();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+</script>
+</body></html>

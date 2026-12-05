@@ -2,6 +2,11 @@
  "nota": "Edita este archivo para cambiar la franja de novedades del catálogo. Lo nuevo va primero.",
  "items": [
   {
+   "fecha": "2026-12-05",
+   "texto": "Nuevas: Calculadora de CTS y de Renta de 5.ª categoría, gratis",
+   "link": "cts.html"
+  },
+  {
    "fecha": "2026-12-04",
    "texto": "Simulador financiero ahora funciona sin internet y suma método alemán y gráfico de saldo",
    "link": "simulador-financiero.html"
