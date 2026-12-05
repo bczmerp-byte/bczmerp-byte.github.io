@@ -1,0 +1,6 @@
+{
+  "nota": "Edita este archivo para cambiar la franja de novedades del catálogo. Lo nuevo va primero.",
+  "items": [
+    {"fecha": "2026-12-04", "texto": "Nuevo: Simulador financiero ahora GRATIS, con exportación a Excel", "link": "simulador-financiero.html"}
+  ]
+}
