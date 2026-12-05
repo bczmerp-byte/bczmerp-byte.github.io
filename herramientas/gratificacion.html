@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Gratificación 2026 (Perú) · BCZM</title>
+<meta name="description" content="Calcula gratificación de Fiestas Patrias o Navidad: remuneración computable, bonificación extraordinaria 9% (Ley 30334), régimen general o pequeña empresa. Gratis y sin registro.">
+<link rel="canonical" href="https://bczmerp-byte.github.io/herramientas/gratificacion.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de Gratificación 2026 · BCZM">
+<meta property="og:description" content="Gratificación de Fiestas Patrias o Navidad, con bonificación extraordinaria. Gratis.">
+<meta property="og:image" content="https://bczmerp-byte.github.io/og.png"><meta property="og:url" content="https://bczmerp-byte.github.io/herramientas/gratificacion.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0B1F33"><link rel="apple-touch-icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:#0B1F33;background:#F4F6F9}
+header{background:#0B1F33;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+header .b{font:800 18px Sora} header a{color:#C7D2DF;text-decoration:none;font-size:14px;margin-left:auto}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 30px/1.15 Sora;margin-bottom:6px} .lead{color:#5B6573;margin-bottom:22px;max-width:640px}
+.card{background:#fff;border:1px solid #E7ECF2;border-radius:16px;padding:22px;box-shadow:0 2px 14px rgba(11,31,51,.04)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px} @media(max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px;color:#334}
+input,select{width:100%;padding:11px 12px;border:1.5px solid #DEE3EA;border-radius:10px;font:15px 'IBM Plex Sans';background:#FBFCFE}
+input:focus,select:focus{outline:none;border-color:#E0A526}
+.chk{display:flex;align-items:center;gap:9px;margin-top:26px} .chk input{width:auto}
+.res{margin-top:22px;background:#0B1F33;color:#fff;border-radius:16px;padding:22px}
+.res .r{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.res .r:last-child{border:0} .res .r span{color:#AEBED0;font-size:14px} .res .r b{font-weight:600}
+.res .big{color:#E0A526;font:800 30px Sora}
+.note{font-size:12.5px;color:#5B6573;margin-top:14px;line-height:1.55}
+.wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:20}
+.foot{text-align:center;color:#8A96A6;font-size:13px;margin-top:30px} .foot a{color:#5B6573}
+</style></head>
+<body>
+<header><svg viewBox="0 0 100 100" width="34" height="34" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#11233d"/><rect x="24" y="26.5" width="52" height="7" rx="3.5" fill="#E0A526"/><rect x="48.3" y="27" width="3.4" height="53" rx="1.7" fill="#fff"/><text x="28.5" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="27" fill="#fff">BC</text><text x="71.5" y="67" text-anchor="middle" font-family="Arial" font-weight="800" font-size="27" fill="#fff">ZM</text></svg><span class="b">BCZM</span><a href="index.html">← Herramientas</a></header>
+<div class="wrap">
+<h1>Calculadora de Gratificación</h1>
+<p class="lead">Fiestas Patrias (julio) y Navidad (diciembre). Incluye la bonificación extraordinaria del 9% (Ley 30334) y los regímenes general y de pequeña empresa. Tus datos no salen de tu equipo.</p>
+<div class="card">
+<div class="grid">
+  <div><label>Sueldo básico mensual (S/)</label><input id="sueldo" type="number" value="1500" min="0"></div>
+  <div><label>Promedio mensual de comisiones / horas extras / bonos (S/)</label><input id="var" type="number" value="0" min="0"></div>
+  <div><label>Meses completos laborados en el semestre</label><select id="meses"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option></select></div>
+  <div><label>Días adicionales (del mes incompleto)</label><input id="dias" type="number" value="0" min="0" max="29"></div>
+  <div><label>Régimen laboral</label><select id="reg"><option value="general">Régimen general (gratificación completa)</option><option value="pequena">Pequeña empresa REMYPE (½ gratificación)</option></select></div>
+  <div><label>Seguro de salud</label><select id="seg"><option value="essalud">EsSalud (bonif. 9%)</option><option value="eps">EPS (bonif. 6.75%)</option></select></div>
+  <div class="chk"><input id="asig" type="checkbox"><label style="margin:0">Tiene hijos — asignación familiar (S/123)</label></div>
+  <div class="chk"><input id="micro" type="checkbox"><label style="margin:0">Microempresa REMYPE (no corresponde gratificación)</label></div>
+</div>
+<div class="res" id="res"></div>
+<div class="compartir" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px"><span style="color:#5B6573;font-size:14px;font-weight:600">Compartir:</span><a id="shWa" target="_blank" rel="noopener" style="background:#25D366;color:#fff;font-weight:700;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">WhatsApp</a><a id="shFb" target="_blank" rel="noopener" style="background:#1877F2;color:#fff;font-weight:700;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">Facebook</a><button id="shCopy" style="background:#fff;border:1.5px solid #DEE3EA;color:#0B1F33;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px">Copiar enlace</button></div><script>(function(){var u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);var w=document.getElementById("shWa");if(w)w.href="https://wa.me/?text="+t+"%20"+u;var f=document.getElementById("shFb");if(f)f.href="https://www.facebook.com/sharer/sharer.php?u="+u;var c=document.getElementById("shCopy");if(c)c.onclick=function(){navigator.clipboard.writeText(location.href).then(function(){c.textContent="\u00a1Copiado!";setTimeout(function(){c.textContent="Copiar enlace"},1500)})};})();</script>
+<p class="note">La gratificación equivale a una remuneración por semestre (enero–junio y julio–diciembre), a razón de 1/6 por mes completo laborado. <b>No tiene descuentos</b> de AFP/ONP ni EsSalud; sí está afecta a renta de 5.ª categoría (se regulariza en la liquidación mensual). La <b>bonificación extraordinaria</b> (Ley 30334) es el aporte de EsSalud que recibe el trabajador: 9% de la gratificación, o 6.75% si está en una EPS. Cálculo referencial; para una liquidación formal contáctanos.</p>
+</div>
+<p class="foot">Hecha por <a href="https://bczmerp-byte.github.io">BCZM Soluciones Contables</a> · <a href="index.html">Más herramientas</a></p>
+</div>
+<a class="wa" href="https://wa.me/51934760023?text=Hola%2C%20vi%20la%20calculadora%20de%20gratificaci%C3%B3n%20en%20su%20web" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.957zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.148-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+<script>
+var $=function(i){return document.getElementById(i)};var N=function(i){var v=parseFloat($(i).value);return isNaN(v)?0:v};
+function f(n){return n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calc(){
+  var basico=N('sueldo'), varm=N('var'), asig=$('asig').checked?123:0;
+  var rc=basico+varm+asig;
+  var meses=parseInt($('meses').value)||0, dias=Math.max(0,Math.min(29,N('dias')));
+  var factor=meses/6 + (dias/30)/6;
+  var micro=$('micro').checked, reg=$('reg').value, seg=$('seg').value;
+  var mult=micro?0:(reg=='pequena'?0.5:1);
+  var grati=rc*factor*mult;
+  var tasa=seg=='eps'?0.0675:0.09;
+  var bonif=grati*tasa;
+  var total=grati+bonif;
+  var html='';
+  html+='<div class="r"><span>Remuneración computable</span><b>S/ '+f(rc)+'</b></div>';
+  html+='<div class="r"><span>Tiempo computable</span><b>'+(meses)+' mes(es)'+(dias>0?' + '+dias+' día(s)':'')+'</b></div>';
+  if(micro){ html+='<div class="r"><span>Régimen</span><b>Microempresa — sin gratificación</b></div>'; }
+  else { html+='<div class="r"><span>Gratificación'+(reg=='pequena'?' (½ pequeña empresa)':'')+'</span><b>S/ '+f(grati)+'</b></div>';
+          html+='<div class="r"><span>Bonificación extraordinaria ('+(seg=='eps'?'6.75%':'9%')+')</span><b>S/ '+f(bonif)+'</b></div>'; }
+  html+='<div class="r"><span>Total a recibir</span><span class="big">S/ '+f(total)+'</span></div>';
+  $('res').innerHTML=html;
+}
+['sueldo','var','meses','dias','reg','seg','asig','micro'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc);});
+calc();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+</script>
+</body></html>

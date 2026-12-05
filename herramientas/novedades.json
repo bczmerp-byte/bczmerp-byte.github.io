@@ -1,6 +1,20 @@
 {
-  "nota": "Edita este archivo para cambiar la franja de novedades del catálogo. Lo nuevo va primero.",
-  "items": [
-    {"fecha": "2026-12-04", "texto": "Nuevo: Simulador financiero ahora GRATIS, con exportación a Excel", "link": "simulador-financiero.html"}
-  ]
+ "nota": "Edita este archivo para cambiar la franja de novedades del catálogo. Lo nuevo va primero.",
+ "items": [
+  {
+   "fecha": "2026-12-04",
+   "texto": "Simulador financiero ahora funciona sin internet y suma método alemán y gráfico de saldo",
+   "link": "simulador-financiero.html"
+  },
+  {
+   "fecha": "2026-12-04",
+   "texto": "Nueva: Calculadora de gratificación (Fiestas Patrias y Navidad), gratis",
+   "link": "gratificacion.html"
+  },
+  {
+   "fecha": "2026-12-04",
+   "texto": "Nuevo: Simulador financiero ahora GRATIS, con exportación a Excel",
+   "link": "simulador-financiero.html"
+  }
+ ]
 }
