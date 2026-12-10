@@ -2,6 +2,11 @@
  "nota": "Edita este archivo para cambiar la franja de novedades del catálogo. Lo nuevo va primero.",
  "items": [
   {
+   "fecha": "2026-12-10",
+   "texto": "Nuevo: generadores PLE de Libro de Inventarios y Balances y de Activos Fijos",
+   "link": "index.html"
+  },
+  {
    "fecha": "2026-12-05",
    "texto": "Nueva: Calculadora de sueldo neto (bruto a neto), gratis",
    "link": "sueldo-neto.html"
@@ -25,11 +30,6 @@
    "fecha": "2026-12-04",
    "texto": "Nueva: Calculadora de gratificación (Fiestas Patrias y Navidad), gratis",
    "link": "gratificacion.html"
-  },
-  {
-   "fecha": "2026-12-04",
-   "texto": "Nuevo: Simulador financiero ahora GRATIS, con exportación a Excel",
-   "link": "simulador-financiero.html"
   }
  ]
 }
