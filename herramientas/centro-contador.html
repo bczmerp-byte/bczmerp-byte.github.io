@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro del Contador BCZM · Vencimientos, detracciones, renta y planilla 2026</title>
+<meta name="description" content="Herramienta gratuita para contadores en Perú: agenda de vencimientos SUNAT 2026 por RUC con exportación al calendario, tabla de detracciones vigente, renta de 4ta y 5ta, CTS, gratificación, vacaciones, utilidades y números a letras. Datos oficiales 2026.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311233d'/%3E%3Crect x='22' y='29' width='56' height='10' rx='5' fill='%23E0A526'/%3E%3Crect x='45' y='30' width='10' height='47' rx='3' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#11233D; --navy2:#0B1F33; --gold:#E0A526; --gold2:#C98F1C;
+    --ink:#0B1F33; --paper:#F4F6F9; --card:#ffffff; --line:#E3E9F1; --mute:#5B6573;
+    --green:#1a9e54; --red:#C0392B; --amber:#B8860B; --teal:#0E7C86;
+    --shadow:0 1px 2px rgba(16,35,61,.06), 0 8px 24px rgba(16,35,61,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;font-size:15px}
+  a{color:var(--navy)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+  header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 0 0}
+  .brandrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:40px;height:40px;border-radius:11px;background:var(--navy);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;flex:0 0 auto}
+  .logo i{display:block;width:22px;height:5px;border-radius:3px;background:var(--gold);position:relative}
+  .logo i::after{content:"";position:absolute;left:8px;top:-9px;width:5px;height:23px;border-radius:3px;background:#fff}
+  .brand b{font-size:15px;letter-spacing:.3px}
+  .brand span{display:block;font-size:12px;color:#AEBED0}
+  h1{font-size:26px;margin:16px 0 4px;font-weight:800;letter-spacing:-.2px}
+  .lead{color:#C7D2DF;margin:0 0 16px;max-width:680px}
+  .yearbar{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px}
+  .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#EaF0F7}
+  .pill b{color:var(--gold)}
+
+  nav.tabs{position:sticky;top:0;z-index:20;background:var(--navy2);border-top:1px solid rgba(255,255,255,.08)}
+  .tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .tabs .wrap::-webkit-scrollbar{display:none}
+  .tab{appearance:none;background:transparent;border:none;color:#AEBED0;font:inherit;font-weight:600;font-size:14px;padding:13px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+  .tab:hover{color:#fff}
+  .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+
+  main{padding:22px 0 60px}
+  .panel{display:none;animation:fade .2s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 2px;font-size:19px}
+  .card .sub{color:var(--mute);margin:0 0 14px;font-size:13.5px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:720px){.cols2{grid-template-columns:1fr 1fr}.cols3{grid-template-columns:1fr 1fr 1fr}}
+
+  label{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 5px}
+  input,select{width:100%;font:inherit;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--gold)}
+  .field{margin-bottom:12px}
+  .btn{appearance:none;border:none;border-radius:11px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--gold);color:var(--navy)}
+  .btn.primary:hover{background:var(--gold2)}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn.mini{padding:6px 11px;font-size:12.5px;border-radius:9px;background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  .btn.mini:hover{border-color:var(--gold)}
+
+  .result{margin-top:14px;background:#F7FAFC;border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+  .big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.05}
+  .k{color:var(--mute);font-size:12.5px;font-weight:600}
+  .rowline{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .rowline:last-child{border-bottom:none}
+  .rowline b{font-variant-numeric:tabular-nums}
+  .result-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  details.calc{margin-top:10px}
+  details.calc summary{cursor:pointer;color:var(--teal);font-size:12.5px;font-weight:700}
+  details.calc p{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  thead th{background:var(--navy);color:#fff;font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tablewrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+
+  .chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .chip.ok{background:rgba(26,158,84,.12);color:var(--green)}
+  .chip.warn{background:rgba(184,134,11,.14);color:var(--amber)}
+  .chip.bad{background:rgba(192,57,43,.1);color:var(--red)}
+  .note{font-size:12.5px;color:var(--mute);margin-top:10px}
+  .src{font-size:11.5px;color:#8792a3;margin-top:6px}
+  .src a{color:#6a7a90}
+
+  /* agenda */
+  .hero{background:linear-gradient(135deg,var(--navy),#163257);color:#fff;border:none}
+  .hero h2{color:#fff}
+  .hero .big{color:#fff}
+  .hero .k{color:#AEBED0}
+  .emp-list{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+  .emp{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 6px 5px 12px;font-size:13px}
+  .emp.active{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+  .emp button{appearance:none;border:none;background:rgba(0,0,0,.12);color:inherit;width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:700;line-height:1}
+  .emp .use{background:transparent;cursor:pointer}
+
+  footer{background:var(--navy);color:#C7D2DF;padding:22px 0;font-size:13px}
+  footer a{color:var(--gold);text-decoration:none}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .wa{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--navy);font-weight:700;padding:9px 14px;border-radius:11px;text-decoration:none}
+  .disc{font-size:11.5px;color:#8aa0b8;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brandrow">
+      <span class="logo"><i></i></span>
+      <span class="brand"><b>BCZM Soluciones Contables</b><span>Centro del Contador · 2026</span></span>
+    </div>
+    <h1>Todo el mes contable, en un solo lugar</h1>
+    <p class="lead">Agenda de vencimientos SUNAT, detracciones, renta de 4ta y 5ta, beneficios sociales, utilidades y números a letras. Datos oficiales 2026, verificados. Funciona sin internet y tus datos no salen de tu equipo.</p>
+    <div class="yearbar" id="yearbar"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" id="tabs" role="tablist">
+    <button class="tab" role="tab" data-p="venc" aria-selected="true">📅 Agenda y vencimientos</button>
+    <button class="tab" role="tab" data-p="detr" aria-selected="false">💧 Detracciones</button>
+    <button class="tab" role="tab" data-p="renta" aria-selected="false">🧾 Renta 4ta / 5ta</button>
+    <button class="tab" role="tab" data-p="benef" aria-selected="false">👷 Beneficios</button>
+    <button class="tab" role="tab" data-p="util" aria-selected="false">📊 Utilidades</button>
+    <button class="tab" role="tab" data-p="igv" aria-selected="false">🧮 IGV · mora · T.C.</button>
+    <button class="tab" role="tab" data-p="letras" aria-selected="false">🔤 Números a letras</button>
+    <button class="tab" role="tab" data-p="datos" aria-selected="false">📌 Datos del año</button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+  <!-- ============ AGENDA / VENCIMIENTOS ============ -->
+  <section class="panel on" id="p-venc">
+    <div class="card hero" id="heroCard" style="display:none">
+      <h2>Tu próximo vencimiento</h2>
+      <div id="heroBody"></div>
+    </div>
+
+    <div class="card">
+      <h2>Mis empresas</h2>
+      <p class="sub">Guarda tus RUC en este equipo para no volver a escribirlos. Se quedan solo en tu navegador.</p>
+      <div class="grid cols3">
+        <div class="field"><label>RUC</label><input id="empRuc" inputmode="numeric" placeholder="20123456789"></div>
+        <div class="field"><label>Nombre (opcional)</label><input id="empNom" placeholder="Mi empresa S.A.C."></div>
+        <div class="field" style="align-self:end"><button class="btn primary" style="width:100%" onclick="addEmpresa()">Guardar empresa</button></div>
+      </div>
+      <div class="emp-list" id="empList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Vencimiento por periodo</h2>
+      <p class="sub">Elige empresa y periodo. Te digo el día exacto, cuánto falta y qué se vence.</p>
+      <div class="grid cols3">
+        <div class="field"><label>RUC o último dígito</label><input id="vRuc" inputmode="numeric" placeholder="20123456789 o 5"></div>
+        <div class="field"><label>Periodo (mes 2026)</label><select id="vPer"></select></div>
+        <div class="field" style="align-self:end"><button class="btn primary" style="width:100%" onclick="calcVenc()">Ver vencimiento</button></div>
+      </div>
+      <div id="vOut"></div>
+      <div class="result-actions">
+        <button class="btn ghost" onclick="exportICS()">📆 Exportar mis vencimientos al calendario (.ics)</button>
+      </div>
+      <p class="note">El .ics agrega los vencimientos a Google Calendar / Outlook con una alarma 2 días antes. Incluye también CTS y gratificaciones.</p>
+    </div>
+
+    <div class="card">
+      <h2>Cronograma completo 2026</h2>
+      <p class="sub">Obligaciones mensuales (IGV-Renta, PLAME, PLE, AFPnet) por último dígito del RUC.</p>
+      <div class="tablewrap"><table id="cronoTable"></table></div>
+      <p class="src">Fuente: SUNAT — Cronograma de obligaciones mensuales 2026. Buenos Contribuyentes (BC) y UESP en la última columna.</p>
+    </div>
+  </section>
+
+  <!-- ============ DETRACCIONES ============ -->
+  <section class="panel" id="p-detr">
+    <div class="card">
+      <h2>Calculadora de detracciones (SPOT)</h2>
+      <p class="sub">Elige el bien o servicio y pon el importe total con IGV. Te calculo el monto a detraer, si corresponde y hasta cuándo depositar.</p>
+      <div class="grid cols3">
+        <div class="field"><label>Bien o servicio</label><select id="dItem"></select></div>
+        <div class="field"><label>Importe de la operación (con IGV)</label><input id="dImp" inputmode="decimal" placeholder="Ej. 2500.00"></div>
+        <div class="field"><label>Periodo del comprobante</label><select id="dPer"></select></div>
+      </div>
+      <button class="btn primary" onclick="calcDetr()">Calcular</button>
+      <div id="dOut"></div>
+    </div>
+    <div class="card">
+      <h2>Tabla de detracciones vigente 2026</h2>
+      <p class="sub">Busca por código, bien o servicio.</p>
+      <div class="field"><input id="dSearch" placeholder="Buscar… ej. arrendamiento, construcción, 037" oninput="renderDetrTable()"></div>
+      <div class="tablewrap"><table id="detrTable"></table></div>
+      <p class="src">Fuente: SUNAT — Sistema SPOT, R.S. 183-2004/SUNAT y modificatorias (tasas vigentes 2026). Servicios del Anexo III: mínimo más de S/ 700. Transporte de bienes por vía terrestre: 4% desde S/ 400 (R.S. 073-2006/SUNAT). El depósito se hace hasta el 5.º día hábil del mes siguiente al periodo (o antes del pago, lo que ocurra primero). Referencial: confirma el código exacto de tu operación.</p>
+    </div>
+  </section>
+
+  <!-- ============ RENTA 4ta / 5ta ============ -->
+  <section class="panel" id="p-renta">
+    <div class="card">
+      <h2>Renta de 4ta categoría (recibos por honorarios)</h2>
+      <p class="sub">Retención del 8% y chequeo de suspensión 2026.</p>
+      <div class="grid cols2">
+        <div>
+          <div class="field"><label>Monto del recibo por honorarios (S/)</label><input id="rhImp" inputmode="decimal" placeholder="Ej. 2000"></div>
+          <button class="btn primary" onclick="calcRH()">Calcular retención</button>
+          <div id="rhOut"></div>
+        </div>
+        <div>
+          <div class="field"><label>Ingresos 4ta/5ta proyectados en el año (S/)</label><input id="susAnual" inputmode="decimal" placeholder="Ej. 40000"></div>
+          <div class="field"><label>¿Eres director, síndico o mandatario?</label><select id="susDir"><option value="no">No</option><option value="si">Sí</option></select></div>
+          <button class="btn ghost" onclick="calcSusp()">¿Puedo suspender?</button>
+          <div id="susOut"></div>
+        </div>
+      </div>
+      <p class="src">R.S. 000390-2025/SUNAT. Retención 8% en recibos mayores a S/ 1,500. Suspensión 2026: hasta S/ 48,125 al año (S/ 38,500 directores/síndicos/mandatarios).</p>
+    </div>
+    <div class="card">
+      <h2>Renta de 5ta categoría (proyección anual)</h2>
+      <p class="sub">Estimación del impuesto anual y de la retención mensual aproximada.</p>
+      <div class="grid cols3">
+        <div class="field"><label>Remuneración mensual (S/)</label><input id="q5sueldo" inputmode="decimal" placeholder="Ej. 4000"></div>
+        <div class="field"><label>Gratificaciones al año</label><select id="q5grat"><option value="2">2 (jul y dic)</option><option value="1">1</option><option value="0">0</option></select></div>
+        <div class="field" style="align-self:end"><button class="btn primary" style="width:100%" onclick="calc5ta()">Calcular 5ta</button></div>
+      </div>
+      <div id="q5Out"></div>
+      <p class="src">Deducción fija de 7 UIT (S/ 38,500 en 2026). Tramos: hasta 5 UIT 8%, 5–20 UIT 14%, 20–35 UIT 17%, 35–45 UIT 20%, más de 45 UIT 30%. Estimación referencial; no incluye las deducciones adicionales de 3 UIT.</p>
+    </div>
+  </section>
+
+  <!-- ============ BENEFICIOS ============ -->
+  <section class="panel" id="p-benef">
+    <div class="card">
+      <h2>Gratificación (julio / diciembre)</h2>
+      <div class="grid cols3">
+        <div class="field"><label>Remuneración (S/)</label><input id="gSueldo" inputmode="decimal" placeholder="Ej. 2000"></div>
+        <div class="field"><label>Asig. familiar</label><select id="gAsig"><option value="0">No</option><option value="123">Sí (S/ 123)</option></select></div>
+        <div class="field"><label>Meses del semestre (1–6)</label><input id="gMeses" inputmode="numeric" value="6"></div>
+      </div>
+      <div class="field"><label>Régimen</label><select id="gReg"><option value="1">General (grati completa)</option><option value="0.5">Pequeña empresa (REMYPE, 50%)</option></select></div>
+      <button class="btn primary" onclick="calcGrati()">Calcular gratificación</button>
+      <div id="gOut"></div>
+      <details class="calc"><summary>¿Cómo se calcula?</summary><p>Gratificación = (remuneración + asignación familiar) × meses del semestre ÷ 6. Se suma la bonificación extraordinaria del 9% (lo que el empleador habría aportado a EsSalud), según la Ley 30334. En pequeña empresa inscrita en REMYPE se paga el 50%.</p></details>
+    </div>
+    <div class="card">
+      <h2>CTS</h2>
+      <div class="grid cols3">
+        <div class="field"><label>Remuneración (S/)</label><input id="cSueldo" inputmode="decimal" placeholder="Ej. 2000"></div>
+        <div class="field"><label>Asig. familiar</label><select id="cAsig"><option value="0">No</option><option value="123">Sí (S/ 123)</option></select></div>
+        <div class="field"><label>Última gratificación (S/)</label><input id="cGrati" inputmode="decimal" placeholder="Ej. 2000"></div>
+      </div>
+      <div class="grid cols3">
+        <div class="field"><label>Meses computables</label><input id="cMeses" inputmode="numeric" value="6"></div>
+        <div class="field"><label>Días adicionales</label><input id="cDias" inputmode="numeric" value="0"></div>
+        <div class="field"><label>Régimen</label><select id="cReg"><option value="1">General</option><option value="0.5">Pequeña empresa (50%)</option></select></div>
+      </div>
+      <button class="btn primary" onclick="calcCTS()">Calcular CTS</button>
+      <div id="cOut"></div>
+      <details class="calc"><summary>¿Cómo se calcula?</summary><p>Remuneración computable = sueldo + asignación familiar + 1/6 de la última gratificación. CTS = computable × (meses ÷ 12 + días ÷ 360). Depósitos: mayo y noviembre.</p></details>
+    </div>
+    <div class="card">
+      <h2>Vacaciones</h2>
+      <div class="grid cols3">
+        <div class="field"><label>Remuneración (S/)</label><input id="vacSueldo" inputmode="decimal" placeholder="Ej. 2000"></div>
+        <div class="field"><label>Meses trabajados</label><input id="vacMeses" inputmode="numeric" value="12"></div>
+        <div class="field"><label>Días adicionales</label><input id="vacDias" inputmode="numeric" value="0"></div>
+      </div>
+      <button class="btn primary" onclick="calcVac()">Calcular vacaciones</button>
+      <div id="vacOut"></div>
+      <details class="calc"><summary>¿Cómo se calcula?</summary><p>Récord completo (1 año de servicios) = 1 remuneración. Trunca = remuneración × (meses ÷ 12 + días ÷ 360).</p></details>
+    </div>
+    <div class="card">
+      <h2>Liquidación al cese (beneficios truncos)</h2>
+      <p class="sub">Suma los beneficios truncos al momento del cese. Pon el tiempo pendiente de cada concepto.</p>
+      <div class="grid cols2">
+        <div class="field"><label>Remuneración (S/)</label><input id="liqSueldo" inputmode="decimal" placeholder="Ej. 2000"></div>
+        <div class="field"><label>Asig. familiar</label><select id="liqAsig"><option value="0">No</option><option value="123">Sí (S/ 123)</option></select></div>
+      </div>
+      <div class="grid cols3">
+        <div class="field"><label>CTS trunca — meses</label><input id="liqCtsM" inputmode="numeric" value="0"></div>
+        <div class="field"><label>CTS — días</label><input id="liqCtsD" inputmode="numeric" value="0"></div>
+        <div class="field"><label>Última gratificación (S/)</label><input id="liqUltGrat" inputmode="decimal" placeholder="Ej. 2000"></div>
+      </div>
+      <div class="grid cols3">
+        <div class="field"><label>Gratif. trunca — meses del semestre</label><input id="liqGratM" inputmode="numeric" value="0"></div>
+        <div class="field"><label>Vacaciones truncas — meses</label><input id="liqVacM" inputmode="numeric" value="0"></div>
+        <div class="field"><label>Vacaciones — días</label><input id="liqVacD" inputmode="numeric" value="0"></div>
+      </div>
+      <button class="btn primary" onclick="calcLiq()">Calcular liquidación</button>
+      <div id="liqOut"></div>
+      <details class="calc"><summary>¿Cómo se calcula?</summary><p>CTS trunca = (sueldo + asig. fam. + 1/6 última grati) × (meses/12 + días/360). Gratificación trunca = (sueldo + asig. fam.) × meses del semestre / 6, más la bonificación del 9%. Vacaciones truncas = sueldo × (meses/12 + días/360). Se suman los tres conceptos pendientes al cese.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ UTILIDADES ============ -->
+  <section class="panel" id="p-util">
+    <div class="card">
+      <h2>Participación de utilidades</h2>
+      <p class="sub">Reparto a un trabajador según días laborados y remuneración.</p>
+      <div class="grid cols2">
+        <div class="field"><label>Renta neta anual de la empresa (S/)</label><input id="uRenta" inputmode="decimal" placeholder="Ej. 500000"></div>
+        <div class="field"><label>Sector / porcentaje</label>
+          <select id="uPct">
+            <option value="0.10">Pesca, telecom e industrias — 10%</option>
+            <option value="0.08" selected>Minería, comercio y restaurantes — 8%</option>
+            <option value="0.05">Otras actividades — 5%</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid cols2">
+        <div class="field"><label>Días laborados por el trabajador</label><input id="uDiasT" inputmode="numeric" placeholder="Ej. 360"></div>
+        <div class="field"><label>Suma de días de todos los trabajadores</label><input id="uDiasTot" inputmode="numeric" placeholder="Ej. 7200"></div>
+      </div>
+      <div class="grid cols2">
+        <div class="field"><label>Remuneración anual del trabajador (S/)</label><input id="uRemT" inputmode="decimal" placeholder="Ej. 28000"></div>
+        <div class="field"><label>Suma de remuneraciones de todos (S/)</label><input id="uRemTot" inputmode="decimal" placeholder="Ej. 600000"></div>
+      </div>
+      <button class="btn primary" onclick="calcUtil()">Calcular participación</button>
+      <div id="uOut"></div>
+      <details class="calc"><summary>¿Cómo se calcula?</summary><p>Bolsa a repartir = renta neta × % del sector. Se divide en dos mitades: 50% en proporción a los días laborados y 50% en proporción a la remuneración percibida. Tope por trabajador: 18 remuneraciones mensuales.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ IGV / MORA / T.C. ============ -->
+  <section class="panel" id="p-igv">
+    <div class="card">
+      <h2>IGV (18%)</h2>
+      <p class="sub">Agrega o extrae el IGV de un monto.</p>
+      <div class="grid cols2">
+        <div class="field"><label>Monto (S/)</label><input id="igvMonto" inputmode="decimal" placeholder="Ej. 1180"></div>
+        <div class="field"><label>Operación</label><select id="igvModo">
+          <option value="ext">Tengo el total con IGV — extraer base e IGV</option>
+          <option value="add">Tengo la base — agregar IGV</option>
+        </select></div>
+      </div>
+      <button class="btn primary" onclick="calcIGV()">Calcular</button>
+      <div id="igvOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>Intereses moratorios SUNAT</h2>
+      <p class="sub">Cuánto pagar si declaras/pagas un tributo fuera de plazo.</p>
+      <div class="grid cols2">
+        <div class="field"><label>Monto del tributo (S/)</label><input id="morMonto" inputmode="decimal" placeholder="Ej. 10000"></div>
+        <div class="field"><label>Moneda</label><select id="morMon"><option value="0.0003">Soles — TIM 0.90% mensual</option><option value="0.0001667">Moneda extranjera — 0.50% mensual</option></select></div>
+      </div>
+      <div class="grid cols2">
+        <div class="field"><label>Fecha de vencimiento</label><input id="morVenc" type="date"></div>
+        <div class="field"><label>Fecha de pago</label><input id="morPago" type="date"></div>
+      </div>
+      <button class="btn primary" onclick="calcMora()">Calcular interés</button>
+      <div id="morOut"></div>
+      <p class="src">Art. 33 del Código Tributario. TIM moneda nacional 0.90% mensual = 0.03% diario (R.S. 044-2021/SUNAT, vigente 2026). Interés simple, no se capitaliza. El interés corre desde el día siguiente al vencimiento hasta el pago. No incluye la multa (esa se calcula aparte, con gradualidad).</p>
+    </div>
+
+    <div class="card">
+      <h2>Conversor de tipo de cambio</h2>
+      <p class="sub">Convierte entre soles y dólares. Pon el T.C. del día (SUNAT o SBS).</p>
+      <div class="grid cols3">
+        <div class="field"><label>Monto</label><input id="tcMonto" inputmode="decimal" placeholder="Ej. 1000"></div>
+        <div class="field"><label>Conversión</label><select id="tcDir"><option value="usd2pen">US$ → S/</option><option value="pen2usd">S/ → US$</option></select></div>
+        <div class="field"><label>Tipo de cambio</label><input id="tcTC" inputmode="decimal" placeholder="Ej. 3.750"></div>
+      </div>
+      <button class="btn primary" onclick="calcTC()">Convertir</button>
+      <div id="tcOut"></div>
+      <p class="src">El T.C. cambia a diario; ingrésalo manualmente. Consúltalo en <a href="https://e-consulta.sunat.gob.pe/cl-at-ittipcam/tcS01Alias" target="_blank" rel="noopener">SUNAT (tipo de cambio) ↗</a>. Para usar el T.C. contable/venta según corresponda a tu operación.</p>
+    </div>
+  </section>
+
+  <!-- ============ NÚMEROS A LETRAS ============ -->
+  <section class="panel" id="p-letras">
+    <div class="card">
+      <h2>Números a letras</h2>
+      <p class="sub">Convierte un monto a su expresión en letras (para recibos, actas y documentos).</p>
+      <div class="grid cols2">
+        <div class="field"><label>Monto (S/)</label><input id="nlNum" inputmode="decimal" placeholder="Ej. 1234.50" oninput="calcLetras()"></div>
+        <div class="field"><label>Moneda</label><select id="nlMon" onchange="calcLetras()">
+          <option value="SOLES|CÉNTIMOS">Soles</option>
+          <option value="DÓLARES AMERICANOS|CENTAVOS">Dólares</option>
+          <option value="EUROS|CÉNTIMOS">Euros</option>
+          <option value="|">Sin moneda</option>
+        </select></div>
+      </div>
+      <div class="result"><div class="k">En letras</div><div id="nlOut" style="font-size:18px;font-weight:700;margin-top:4px">—</div>
+        <div class="result-actions"><button class="btn mini" onclick="copyKey('letras',this)">Copiar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DATOS DEL AÑO ============ -->
+  <section class="panel" id="p-datos">
+    <div class="card">
+      <h2>Datos y topes del año 2026</h2>
+      <p class="sub">Parámetros que usas a diario, con su norma. Verificados a diciembre de 2026.</p>
+      <div id="datosGrid" class="grid cols2"></div>
+      <div class="disc" style="color:var(--mute)">Información referencial, basada en normas oficiales vigentes. Verifica siempre contra la norma y la plataforma de SUNAT para casos particulares. No reemplaza asesoría profesional.</div>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="color:#fff">BCZM Soluciones Contables SAC</b><br>
+      Herramienta gratuita · tus datos no salen de tu equipo<br>
+      <span class="disc">Datos oficiales 2026 (SUNAT, El Peruano). Última verificación: diciembre 2026.</span>
+    </div>
+    <div style="text-align:right">
+      <a class="wa" href="https://wa.me/51934760023" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><br>
+      <span class="disc">¿Quieres automatizar tu mes contable? Pregunta por el BCZM ERP.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ================= DATOS OFICIALES 2026 ================= */
+const UIT=5500, RMV=1230, ASIGFAM=123;
+const MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Setiembre","Octubre","Noviembre","Diciembre"];
+
+const CRONO={
+ "202601":{dias:[16,17,18,18,19,19,20,20,23,23],bc:24,mes:2,anio:2026},
+ "202602":{dias:[16,17,18,18,19,19,20,20,23,23],bc:24,mes:3,anio:2026},
+ "202603":{dias:[17,20,21,21,22,22,23,23,24,24],bc:27,mes:4,anio:2026},
+ "202604":{dias:[18,19,20,20,21,21,22,22,25,25],bc:26,mes:5,anio:2026},
+ "202605":{dias:[15,16,17,17,18,18,19,19,22,22],bc:23,mes:6,anio:2026},
+ "202606":{dias:[15,16,17,17,20,20,21,21,22,22],bc:24,mes:7,anio:2026},
+ "202607":{dias:[18,19,20,20,21,21,24,24,25,25],bc:26,mes:8,anio:2026},
+ "202608":{dias:[15,16,17,17,18,18,21,21,22,22],bc:23,mes:9,anio:2026},
+ "202609":{dias:[16,19,20,20,21,21,22,22,23,23],bc:26,mes:10,anio:2026},
+ "202610":{dias:[16,17,18,18,19,19,20,20,23,23],bc:24,mes:11,anio:2026},
+ "202611":{dias:[17,18,21,21,22,22,23,23,24,24],bc:28,mes:12,anio:2026},
+ "202612":{dias:[18,19,20,20,21,21,22,22,25,25],bc:26,mes:1,anio:2027}
+};
+
+const DETR=[
+ {c:"012",n:"Intermediación laboral y tercerización",p:12,min:700,anexo:"III"},
+ {c:"019",n:"Arrendamiento de bienes muebles e inmuebles",p:10,min:700,anexo:"III"},
+ {c:"020",n:"Mantenimiento y reparación de bienes muebles",p:12,min:700,anexo:"III"},
+ {c:"021",n:"Movimiento de carga",p:10,min:700,anexo:"III"},
+ {c:"022",n:"Otros servicios empresariales (contable, legal, publicidad, limpieza, vigilancia, etc.)",p:12,min:700,anexo:"III"},
+ {c:"024",n:"Comisión mercantil",p:10,min:700,anexo:"III"},
+ {c:"025",n:"Fabricación de bienes por encargo",p:10,min:700,anexo:"III"},
+ {c:"026",n:"Servicio de transporte de personas",p:10,min:700,anexo:"III"},
+ {c:"030",n:"Contratos de construcción",p:4,min:700,anexo:"III"},
+ {c:"037",n:"Demás servicios gravados con el IGV",p:12,min:700,anexo:"III"},
+ {c:"027",n:"Transporte de bienes por vía terrestre",p:4,min:400,anexo:"III"},
+ {c:"004",n:"Recursos hidrobiológicos",p:4,min:700,anexo:"II"},
+ {c:"005",n:"Maíz amarillo duro",p:4,min:700,anexo:"II"},
+ {c:"008",n:"Madera",p:4,min:700,anexo:"II"},
+ {c:"009",n:"Arena y piedra",p:10,min:700,anexo:"II"},
+ {c:"010",n:"Residuos, subproductos, desechos, recortes, desperdicios y chatarra",p:15,min:700,anexo:"II"},
+ {c:"014",n:"Carnes y despojos comestibles",p:4,min:700,anexo:"II"},
+ {c:"017",n:"Harina, polvo y pellets de pescado y animales acuáticos",p:4,min:700,anexo:"II"},
+ {c:"031",n:"Oro gravado con el IGV",p:10,min:700,anexo:"II"},
+ {c:"034",n:"Minerales metálicos no auríferos",p:10,min:700,anexo:"II"},
+ {c:"039",n:"Minerales no metálicos",p:10,min:700,anexo:"II"},
+ {c:"008b",n:"Bienes exonerados del IGV",p:1.5,min:700,anexo:"II"}
+];
+
+const DATOS=[
+ ["UIT 2026","S/ 5,500","Decreto Supremo N° 301-2025-EF","https://busquedas.elperuano.pe/dispositivo/NL/2469116-1"],
+ ["Remuneración Mínima Vital","S/ 1,230 (desde oct-2026; S/ 1,300 en 2027)","Decreto Supremo N° 015-2026-TR","https://busquedas.elperuano.pe/dispositivo/EX/2559163-1"],
+ ["Asignación familiar","S/ 123 (10% de la RMV)","Ley 25129",""],
+ ["EsSalud (empleador)","9% — base no menor a la RMV","Ley 26790",""],
+ ["ONP","13%","D.L. 19990",""],
+ ["AFP — aporte obligatorio","10% + prima de seguro ~1.35% + comisión por AFP","SBS (confirmar en AFPnet)",""],
+ ["Retención renta 4ta","8% en recibos mayores a S/ 1,500","TUO Ley del Impuesto a la Renta",""],
+ ["Suspensión 4ta 2026","Hasta S/ 48,125 al año / S/ 4,010 al mes (S/ 38,500 y S/ 3,208 directores)","R.S. 000390-2025/SUNAT",""],
+ ["Deducción de 5ta","7 UIT = S/ 38,500","TUO Ley del Impuesto a la Renta",""],
+ ["Detracciones — mínimo","Más de S/ 700 (servicios); S/ 400 transporte de bienes","Sistema SPOT, R.S. 183-2004/SUNAT",""],
+ ["Jornada nocturna","135% de la RMV = S/ 1,660.50","Decreto Supremo N° 015-2026-TR","https://busquedas.elperuano.pe/dispositivo/EX/2559163-1"],
+ ["Modalidad formativa","Subvención mínima = S/ 1,230","Decreto Supremo N° 015-2026-TR",""]
+];
+
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const num=v=>{v=parseFloat(String(v).replace(/,/g,'').trim());return isNaN(v)?0:v;};
+const S=v=>"S/ "+v.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fechaLarga=d=>`${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()} de ${d.getFullYear()}`;
+const COPY={};
+function copyKey(k,btn){const t=COPY[k];if(!t)return;try{navigator.clipboard&&navigator.clipboard.writeText(t);}catch(e){}
+ const o=btn.textContent;btn.textContent='✓ Copiado';setTimeout(()=>btn.textContent=o,1200);}
+function actions(k){return `<div class="result-actions"><button class="btn mini" onclick="copyKey('${k}',this)">Copiar resultado</button></div>`;}
+
+/* ================= EMPRESAS (localStorage) ================= */
+const LS='bczm_cc_empresas';
+let empresas=[];try{empresas=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){empresas=[];}
+let activa=empresas.length?empresas[0].ruc:'';
+function saveEmp(){try{localStorage.setItem(LS,JSON.stringify(empresas));}catch(e){}}
+function addEmpresa(){
+ const r=($('empRuc').value||'').replace(/\D/g,'');
+ if(r.length<8){alert('Escribe un RUC válido.');return;}
+ const nom=($('empNom').value||'').trim();
+ if(!empresas.some(e=>e.ruc===r))empresas.push({ruc:r,nombre:nom});
+ activa=r;saveEmp();$('empRuc').value='';$('empNom').value='';renderEmp();pintarHero();
+}
+function delEmpresa(r){empresas=empresas.filter(e=>e.ruc!==r);if(activa===r)activa=empresas.length?empresas[0].ruc:'';saveEmp();renderEmp();pintarHero();}
+function usarEmpresa(r){activa=r;$('vRuc').value=r;renderEmp();pintarHero();calcVenc();}
+function renderEmp(){
+ $('empList').innerHTML=empresas.length?empresas.map(e=>
+  `<span class="emp ${e.ruc===activa?'active':''}"><span class="use" onclick="usarEmpresa('${e.ruc}')" title="Usar">${esc(e.nombre||e.ruc)} · ${e.ruc.slice(-4)}</span><button onclick="delEmpresa('${e.ruc}')" title="Quitar">×</button></span>`
+ ).join(''):'<span class="disc" style="color:var(--mute)">Aún no guardas empresas.</span>';
+}
+
+/* ================= INIT UI ================= */
+$('yearbar').innerHTML=[["UIT","S/ 5,500"],["RMV","S/ 1,230"],["Asig. familiar","S/ 123"],["EsSalud","9%"],["ONP","13%"],["Detracción mín.","S/ 700"]]
+ .map(x=>`<span class="pill">${x[0]} <b>${x[1]}</b></span>`).join('');
+
+const periodosHTML=Object.keys(CRONO).map(k=>{const m=parseInt(k.slice(4,6));const sel=(k==="202611")?"selected":"";return `<option value="${k}" ${sel}>${MESES[m-1]} 2026</option>`;}).join('');
+$('vPer').innerHTML=periodosHTML;
+$('dPer').innerHTML=periodosHTML;
+
+(function(){let h="<thead><tr><th>Periodo</th>";for(let d=0;d<=9;d++)h+=`<th class="num">${d}</th>`;h+='<th class="num">BC</th></tr></thead><tbody>';
+ for(const k in CRONO){const c=CRONO[k];const m=parseInt(k.slice(4,6));h+=`<tr><td>${MESES[m-1]}</td>`;
+  for(let d=0;d<=9;d++)h+=`<td class="num">${c.dias[d]} ${MESES[c.mes-1].slice(0,3)}</td>`;
+  h+=`<td class="num">${c.bc} ${MESES[c.mes-1].slice(0,3)}</td></tr>`;}
+ $('cronoTable').innerHTML=h+'</tbody>';})();
+
+$('dItem').innerHTML=DETR.map((d,i)=>`<option value="${i}">${d.c.replace('b','')} · ${d.n} — ${d.p}%</option>`).join('');
+function renderDetrTable(){const q=($('dSearch').value||'').toLowerCase();const rows=DETR.filter(d=>(d.c+' '+d.n).toLowerCase().includes(q));
+ let h='<thead><tr><th>Cód.</th><th>Anexo</th><th>Bien / servicio</th><th class="num">%</th><th class="num">Mínimo</th></tr></thead><tbody>';
+ h+=rows.map(d=>`<tr><td>${d.c.replace('b','')}</td><td>${d.anexo}</td><td>${esc(d.n)}</td><td class="num">${d.p}%</td><td class="num">S/ ${d.min}</td></tr>`).join('');
+ $('detrTable').innerHTML=h+'</tbody>';}
+renderDetrTable();
+
+$('datosGrid').innerHTML=DATOS.map(d=>{const link=d[3]?`<a href="${d[3]}" target="_blank" rel="noopener">${esc(d[2])} ↗</a>`:esc(d[2]);
+ return `<div class="result"><div class="k">${esc(d[0])}</div><div style="font-size:18px;font-weight:800;color:var(--navy);margin:2px 0">${esc(d[1])}</div><div class="src">${link}</div></div>`;}).join('');
+
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+ $('p-'+b.dataset.p).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});});
+
+/* ================= VENCIMIENTOS ================= */
+function vctoDate(ruc,per){const dig=parseInt(String(ruc).replace(/\D/g,'').slice(-1))||0;const c=CRONO[per];return {f:new Date(c.anio,c.mes-1,c.dias[dig]),bc:new Date(c.anio,c.mes-1,c.bc),dig};}
+function pintarHero(){
+ if(!activa){$('heroCard').style.display='none';return;}
+ const hoy=new Date();hoy.setHours(0,0,0,0);
+ let mejor=null;
+ for(const per in CRONO){const {f}=vctoDate(activa,per);if(f>=hoy&&(!mejor||f<mejor.f))mejor={per,f};}
+ if(!mejor){$('heroCard').style.display='none';return;}
+ const dias=Math.round((mejor.f-hoy)/86400000);const m=parseInt(mejor.per.slice(4,6));
+ const nom=(empresas.find(e=>e.ruc===activa)||{}).nombre||('RUC '+activa);
+ let chip=dias>3?'ok':(dias>=1?'warn':'bad');
+ $('heroCard').style.display='';
+ $('heroBody').innerHTML=`<div class="k">${esc(nom)} · periodo ${MESES[m-1]} 2026</div>
+   <div class="big">${fechaLarga(mejor.f)}</div>
+   <div style="margin-top:8px"><span class="chip ${chip}">${dias>0?('Faltan '+dias+' días'):(dias===0?'Vence HOY':'Vencido')}</span></div>`;
+}
+function calcVenc(){
+ const raw=($('vRuc').value||'').replace(/\D/g,'');
+ if(!raw){$('vOut').innerHTML='<div class="result">Escribe el RUC o el último dígito (o elige una de tus empresas).</div>';return;}
+ const per=$('vPer').value;const {f,bc,dig}=vctoDate(raw,per);
+ const hoy=new Date();hoy.setHours(0,0,0,0);const dias=Math.round((f-hoy)/86400000);
+ let chip,txt;
+ if(dias>3){chip='ok';txt=`Faltan ${dias} días`;}else if(dias>=1){chip='warn';txt=`¡Faltan ${dias} día(s)!`;}
+ else if(dias===0){chip='warn';txt='Vence HOY';}else{chip='bad';txt=`Venció hace ${Math.abs(dias)} día(s)`;}
+ const m=parseInt(per.slice(4,6));
+ COPY.venc=`Vencimiento SUNAT ${MESES[m-1]} 2026 (RUC term. ${dig}): ${fechaLarga(f)}. Buenos Contribuyentes: ${fechaLarga(bc)}.`;
+ $('vOut').innerHTML=`<div class="result">
+   <div class="k">Vencimiento ${MESES[m-1]} 2026 (último dígito ${dig})</div>
+   <div class="big">${fechaLarga(f)}</div>
+   <div style="margin:8px 0"><span class="chip ${chip}">${txt}</span></div>
+   <div class="rowline"><span>Buenos Contribuyentes / UESP</span><b>${fechaLarga(bc)}</b></div>
+   <div class="rowline"><span>Qué se declara/paga</span><b style="text-align:right">IGV-Renta (PDT 621) · PLAME · PLE · AFPnet</b></div>
+   ${actions('venc')}
+ </div>`;
+}
+function dtICS(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
+function exportICS(){
+ const ruc=($('vRuc').value||'').replace(/\D/g,'')||activa;
+ if(!ruc){alert('Primero elige o escribe un RUC.');return;}
+ const hoy=new Date();hoy.setHours(0,0,0,0);
+ let ev=[];
+ for(const per in CRONO){const {f}=vctoDate(ruc,per);if(f<hoy)continue;const m=parseInt(per.slice(4,6));
+  ev.push({d:f,sum:`Vence IGV-Renta/PLAME/PLE ${MESES[m-1]} 2026 · RUC ${ruc.slice(-4)}`,desc:'Declaración y pago mensual SUNAT (PDT 621, PLAME, PLE, AFPnet).'});}
+ // hitos laborales fijos
+ [["CTS",4,15,2026],["CTS",10,15,2026],["Gratificación",6,15,2026],["Gratificación",11,15,2026],["CTS",4,15,2027],["Gratificación",6,15,2027]].forEach(h=>{
+  const d=new Date(h[3],h[1],h[2]);if(d>=hoy)ev.push({d,sum:`${h[0]} — fecha límite`,desc:`Depósito/pago de ${h[0]}.`});});
+ if(!ev.length){alert('No hay vencimientos futuros en el cronograma cargado.');return;}
+ let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//BCZM//Centro del Contador//ES\r\nCALSCALE:GREGORIAN\r\n";
+ const stamp=dtICS(new Date())+"T090000Z";
+ ev.forEach((e,i)=>{const end=new Date(e.d);end.setDate(end.getDate()+1);
+  ics+="BEGIN:VEVENT\r\n"+`UID:bczm-${ruc}-${i}-${dtICS(e.d)}@bczm\r\n`+`DTSTAMP:${stamp}\r\n`+
+   `DTSTART;VALUE=DATE:${dtICS(e.d)}\r\n`+`DTEND;VALUE=DATE:${dtICS(end)}\r\n`+`SUMMARY:${e.sum}\r\n`+`DESCRIPTION:${e.desc}\r\n`+
+   "BEGIN:VALARM\r\nTRIGGER:-P2D\r\nACTION:DISPLAY\r\nDESCRIPTION:Recordatorio BCZM\r\nEND:VALARM\r\nEND:VEVENT\r\n";});
+ ics+="END:VCALENDAR\r\n";
+ const blob=new Blob([ics],{type:'text/calendar'});const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=`vencimientos_${ruc.slice(-4)}_BCZM.ics`;a.click();URL.revokeObjectURL(a.href);
+}
+
+/* ================= DETRACCIONES ================= */
+function quintoDiaHabil(anio,mes){let d=new Date(anio,mes,1),c=0;while(c<5){if(d.getDay()!==0&&d.getDay()!==6)c++;if(c<5)d.setDate(d.getDate()+1);}return d;}
+function calcDetr(){
+ const d=DETR[parseInt($('dItem').value)];const imp=num($('dImp').value);
+ if(imp<=0){$('dOut').innerHTML='<div class="result">Ingresa el importe.</div>';return;}
+ const monto=Math.round(imp*d.p/100);const aplica=imp>d.min;
+ const per=$('dPer').value;const y=parseInt(per.slice(0,4)),mm=parseInt(per.slice(4,6));
+ const dep=quintoDiaHabil(mm===12?y+1:y, mm===12?0:mm); // mes siguiente, 5to día hábil
+ COPY.detr=`Detracción ${d.c.replace('b','')} ${d.n} (${d.p}%) sobre ${S(imp)} = ${S(monto)}. ${aplica?'Corresponde':'No corresponde'}. Depositar hasta: ${fechaLarga(dep)}.`;
+ $('dOut').innerHTML=`<div class="result">
+   <div class="k">${d.c.replace('b','')} · ${esc(d.n)} — ${d.p}%</div>
+   <div class="big">${S(monto)}</div>
+   <div class="note">Monto a detraer (redondeado al entero más cercano).</div>
+   <div class="rowline"><span>¿Corresponde detracción?</span><b>${aplica?'<span class="chip ok">Sí (supera S/ '+d.min+')</span>':'<span class="chip bad">No (no supera S/ '+d.min+')</span>'}</b></div>
+   <div class="rowline"><span>Neto a pagar al proveedor</span><b>${S(imp-(aplica?monto:0))}</b></div>
+   <div class="rowline"><span>Depositar hasta (5.º día hábil)</span><b>${fechaLarga(dep)}</b></div>
+   ${actions('detr')}
+ </div>`;
+}
+
+/* ================= RENTA 4ta ================= */
+function calcRH(){const m=num($('rhImp').value);const ret=m>1500?Math.round(m*0.08*100)/100:0;
+ COPY.rh=`RxH ${S(m)}: retención 8% = ${ret>0?S(ret):'no aplica (≤ S/ 1,500)'}. Neto: ${S(m-ret)}.`;
+ $('rhOut').innerHTML=`<div class="result"><div class="rowline"><span>Retención (8%)</span><b>${ret>0?S(ret):'No aplica (≤ S/ 1,500)'}</b></div><div class="rowline"><span>Neto a cobrar</span><b>${S(m-ret)}</b></div>${actions('rh')}</div>`;}
+function calcSusp(){const a=num($('susAnual').value);const dir=$('susDir').value==='si';const topeA=dir?38500:48125,topeM=dir?3208:4010;const ok=a<=topeA;
+ COPY.sus=`Suspensión 4ta 2026: ${ok?'SÍ califica':'NO califica'}. Tope anual ${S(topeA)}, mensual ${S(topeM)}.`;
+ $('susOut').innerHTML=`<div class="result"><div>${ok?'<span class="chip ok">Sí puedes suspender</span>':'<span class="chip bad">No calificas</span>'}</div>
+   <div class="rowline" style="margin-top:8px"><span>Tope anual 2026</span><b>${S(topeA)}</b></div><div class="rowline"><span>Tope mensual 2026</span><b>${S(topeM)}</b></div>
+   <div class="note">${ok?'Solicita la suspensión con el Formulario Virtual 1609 en SUNAT Operaciones en Línea.':'Tus ingresos proyectados superan el tope; corresponde la retención/pago a cuenta del 8%.'}</div>${actions('sus')}</div>`;}
+
+/* ================= RENTA 5ta ================= */
+function calc5ta(){const s=num($('q5sueldo').value);const g=parseInt($('q5grat').value);
+ if(s<=0){$('q5Out').innerHTML='<div class="result">Ingresa la remuneración.</div>';return;}
+ const bruto=s*12+s*g;const neto=Math.max(0,bruto-7*UIT);
+ const tr=[[5,0.08],[20,0.14],[35,0.17],[45,0.20],[Infinity,0.30]];let rest=neto,prev=0,imp=0;
+ for(const[lim,t]of tr){const techo=(lim===Infinity?Infinity:lim*UIT);const base=Math.min(rest,techo-prev);if(base>0){imp+=base*t;rest-=base;}prev=techo;if(rest<=0)break;}
+ const mens=imp/12;
+ COPY.q5=`5ta: renta bruta ${S(bruto)}, neta ${S(neto)}, impuesto anual ${S(imp)}, retención mensual aprox. ${S(mens)}.`;
+ $('q5Out').innerHTML=`<div class="result"><div class="k">Impuesto anual estimado</div><div class="big">${S(imp)}</div>
+   <div class="rowline" style="margin-top:8px"><span>Renta bruta anual proyectada</span><b>${S(bruto)}</b></div>
+   <div class="rowline"><span>Menos 7 UIT</span><b>-${S(7*UIT)}</b></div><div class="rowline"><span>Renta neta imponible</span><b>${S(neto)}</b></div>
+   <div class="rowline"><span>Retención mensual aprox.</span><b>${S(mens)}</b></div>
+   ${neto<=0?'<div class="note">Con esa remuneración no habría impuesto de 5ta (no supera las 7 UIT).</div>':''}${actions('q5')}</div>`;}
+
+/* ================= BENEFICIOS ================= */
+function calcGrati(){const base=num($('gSueldo').value)+num($('gAsig').value);const meses=Math.min(6,Math.max(0,num($('gMeses').value)));const reg=parseFloat($('gReg').value);
+ const grati=base*meses/6*reg;const bonif=grati*0.09;
+ COPY.g=`Gratificación: ${S(grati)} + bonif. 9% ${S(bonif)} = ${S(grati+bonif)}.`;
+ $('gOut').innerHTML=`<div class="result"><div class="k">Total a recibir</div><div class="big">${S(grati+bonif)}</div>
+   <div class="rowline" style="margin-top:8px"><span>Gratificación</span><b>${S(grati)}</b></div><div class="rowline"><span>Bonificación extraordinaria (9%)</span><b>${S(bonif)}</b></div>${actions('g')}</div>`;}
+function calcCTS(){const comp=num($('cSueldo').value)+num($('cAsig').value)+num($('cGrati').value)/6;const meses=Math.max(0,num($('cMeses').value)),dias=Math.max(0,num($('cDias').value));const reg=parseFloat($('cReg').value);
+ const cts=comp*(meses/12+dias/360)*reg;
+ COPY.c=`CTS: computable ${S(comp)}, ${meses}m ${dias}d = ${S(cts)}.`;
+ $('cOut').innerHTML=`<div class="result"><div class="k">CTS del periodo</div><div class="big">${S(cts)}</div>
+   <div class="rowline" style="margin-top:8px"><span>Remuneración computable</span><b>${S(comp)}</b></div><div class="rowline"><span>Tiempo</span><b>${meses} mes(es) y ${dias} día(s)</b></div>${actions('c')}</div>`;}
+function calcVac(){const s=num($('vacSueldo').value);const meses=Math.max(0,num($('vacMeses').value)),dias=Math.max(0,num($('vacDias').value));const vac=s*(meses/12+dias/360);
+ COPY.vac=`Vacaciones: ${meses}m ${dias}d = ${S(vac)}.`;
+ $('vacOut').innerHTML=`<div class="result"><div class="k">Vacaciones</div><div class="big">${S(vac)}</div><div class="rowline" style="margin-top:8px"><span>Tiempo computado</span><b>${meses} mes(es) y ${dias} día(s)</b></div>${actions('vac')}</div>`;}
+
+/* ================= UTILIDADES ================= */
+function calcUtil(){const renta=num($('uRenta').value),pct=parseFloat($('uPct').value);const dT=num($('uDiasT').value),dTot=num($('uDiasTot').value);const rT=num($('uRemT').value),rTot=num($('uRemTot').value);
+ const bolsa=renta*pct;const porDias=dTot>0?(bolsa/2)*(dT/dTot):0;const porRem=rTot>0?(bolsa/2)*(rT/rTot):0;let part=porDias+porRem;
+ const tope=rT/12*18;let topeAviso='';if(rT>0&&part>tope){part=tope;topeAviso='<div class="note">Se aplicó el tope de 18 remuneraciones mensuales.</div>';}
+ COPY.u=`Participación de utilidades: ${S(part)} (por días ${S(porDias)} + por remuneración ${S(porRem)}).`;
+ $('uOut').innerHTML=`<div class="result"><div class="k">Participación del trabajador</div><div class="big">${S(part)}</div>
+   <div class="rowline" style="margin-top:8px"><span>Bolsa total (renta × ${(pct*100)}%)</span><b>${S(bolsa)}</b></div>
+   <div class="rowline"><span>Por días laborados (50%)</span><b>${S(porDias)}</b></div><div class="rowline"><span>Por remuneración (50%)</span><b>${S(porRem)}</b></div>${topeAviso}${actions('u')}</div>`;}
+
+/* ================= IGV ================= */
+function calcIGV(){const m=num($('igvMonto').value);const modo=$('igvModo').value;let base,igv,total;
+ if(modo==='add'){base=m;igv=m*0.18;total=m*1.18;}else{total=m;base=m/1.18;igv=total-base;}
+ base=Math.round(base*100)/100;igv=Math.round(igv*100)/100;total=Math.round(total*100)/100;
+ COPY.igv=`Base ${S(base)} + IGV ${S(igv)} = Total ${S(total)}.`;
+ $('igvOut').innerHTML=`<div class="result">
+   <div class="rowline"><span>Base imponible</span><b>${S(base)}</b></div>
+   <div class="rowline"><span>IGV (18%)</span><b>${S(igv)}</b></div>
+   <div class="rowline"><span>Total</span><b>${S(total)}</b></div>${actions('igv')}</div>`;}
+
+/* ================= INTERESES MORATORIOS ================= */
+function calcMora(){const trib=num($('morMonto').value);const tasa=parseFloat($('morMon').value);
+ const v=$('morVenc').value,p=$('morPago').value;
+ if(trib<=0||!v||!p){$('morOut').innerHTML='<div class="result">Ingresa el tributo y ambas fechas.</div>';return;}
+ const dv=new Date(v+'T00:00:00'),dp=new Date(p+'T00:00:00');
+ let dias=Math.round((dp-dv)/86400000);
+ if(dias<=0){$('morOut').innerHTML='<div class="result"><div class="chip ok">Sin mora</div><div class="note">La fecha de pago no supera el vencimiento.</div></div>';return;}
+ const interes=Math.round(trib*tasa*dias*100)/100;const totalPagar=trib+interes;
+ COPY.mor=`Tributo ${S(trib)}, ${dias} días de mora, interés ${S(interes)}. Total a pagar ${S(totalPagar)}.`;
+ $('morOut').innerHTML=`<div class="result"><div class="k">Total a pagar</div><div class="big">${S(totalPagar)}</div>
+   <div class="rowline" style="margin-top:8px"><span>Días de mora</span><b>${dias}</b></div>
+   <div class="rowline"><span>Interés moratorio</span><b>${S(interes)}</b></div>
+   <div class="rowline"><span>Tributo original</span><b>${S(trib)}</b></div>${actions('mor')}</div>`;}
+
+/* ================= TIPO DE CAMBIO ================= */
+function calcTC(){const m=num($('tcMonto').value),tc=num($('tcTC').value),dir=$('tcDir').value;
+ if(m<=0||tc<=0){$('tcOut').innerHTML='<div class="result">Ingresa el monto y el tipo de cambio.</div>';return;}
+ let res,txt;
+ if(dir==='usd2pen'){res=m*tc;txt=`US$ ${m.toLocaleString('es-PE',{minimumFractionDigits:2})} × ${tc} = ${S(res)}`;}
+ else{res=m/tc;txt=`${S(m)} ÷ ${tc} = US$ ${res.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})}`;}
+ COPY.tc=txt;
+ $('tcOut').innerHTML=`<div class="result"><div class="k">Resultado</div><div class="big">${dir==='usd2pen'?S(res):'US$ '+res.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="note">${esc(txt)}</div>${actions('tc')}</div>`;}
+
+/* ================= LIQUIDACIÓN AL CESE ================= */
+function calcLiq(){const s=num($('liqSueldo').value),a=num($('liqAsig').value);
+ const base=s+a;const comp=base+num($('liqUltGrat').value)/6;
+ const cts=comp*(Math.max(0,num($('liqCtsM').value))/12+Math.max(0,num($('liqCtsD').value))/360);
+ const gratBase=base*Math.max(0,Math.min(6,num($('liqGratM').value)))/6;const grat=gratBase*1.09;
+ const vac=s*(Math.max(0,num($('liqVacM').value))/12+Math.max(0,num($('liqVacD').value))/360);
+ const total=cts+grat+vac;
+ COPY.liq=`Liquidación: CTS ${S(cts)} + Gratif. ${S(grat)} + Vacaciones ${S(vac)} = ${S(total)}.`;
+ $('liqOut').innerHTML=`<div class="result"><div class="k">Total de la liquidación</div><div class="big">${S(total)}</div>
+   <div class="rowline" style="margin-top:8px"><span>CTS trunca</span><b>${S(cts)}</b></div>
+   <div class="rowline"><span>Gratificación trunca (+9%)</span><b>${S(grat)}</b></div>
+   <div class="rowline"><span>Vacaciones truncas</span><b>${S(vac)}</b></div>${actions('liq')}</div>`;}
+
+/* ================= NÚMEROS A LETRAS ================= */
+function enLetras(n){
+ const UN=["","UNO","DOS","TRES","CUATRO","CINCO","SEIS","SIETE","OCHO","NUEVE","DIEZ","ONCE","DOCE","TRECE","CATORCE","QUINCE","DIECISÉIS","DIECISIETE","DIECIOCHO","DIECINUEVE","VEINTE"];
+ const VEINTI=["VEINTE","VEINTIUNO","VEINTIDÓS","VEINTITRÉS","VEINTICUATRO","VEINTICINCO","VEINTISÉIS","VEINTISIETE","VEINTIOCHO","VEINTINUEVE"];
+ const DEC=["","","VEINTE","TREINTA","CUARENTA","CINCUENTA","SESENTA","SETENTA","OCHENTA","NOVENTA"];
+ const CEN=["","CIENTO","DOSCIENTOS","TRESCIENTOS","CUATROCIENTOS","QUINIENTOS","SEISCIENTOS","SETECIENTOS","OCHOCIENTOS","NOVECIENTOS"];
+ function h99(x){if(x<=20)return UN[x];if(x<30)return VEINTI[x-20];const d=Math.floor(x/10),u=x%10;return DEC[d]+(u?" Y "+UN[u]:"");}
+ function h999(x){if(x===0)return "";if(x===100)return "CIEN";const c=Math.floor(x/100),r=x%100;return (CEN[c]+(r?" "+h99(r):"")).trim();}
+ function sec(x,sing,plur){if(x===0)return "";if(x===1)return sing;return h999(x)+" "+plur;}
+ if(n===0)return "CERO";let out="";
+ const mill=Math.floor(n/1000000),miles=Math.floor((n%1000000)/1000),resto=n%1000;
+ if(mill>0)out+=sec(mill,"UN MILLÓN","MILLONES")+" ";
+ if(miles>0)out+=sec(miles,"MIL","MIL").replace("UN MIL","MIL")+" ";
+ if(resto>0)out+=h999(resto);
+ return out.trim().replace(/\s+/g,' ');
+}
+function calcLetras(){const v=num($('nlNum').value);const [mon,cent]=$('nlMon').value.split('|');const ent=Math.floor(v);const dec=Math.round((v-ent)*100);
+ let txt=enLetras(ent);if(mon)txt+=" "+mon;txt+=" CON "+String(dec).padStart(2,'0')+"/100";if(cent)txt+=" "+cent;
+ COPY.letras=v>0?txt:'';$('nlOut').textContent=v>0?txt:"—";}
+
+/* ================= ARRANQUE ================= */
+renderEmp();pintarHero();
+if(activa)$('vRuc').value=activa;
+</script>
+</body>
+</html>
