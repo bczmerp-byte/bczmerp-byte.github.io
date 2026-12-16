@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FV3800 · Declaración de Beneficiarios Finales — BCZM</title>
+<meta name="description" content="Herramienta gratuita para generar el TXT del Formulario Virtual 3800 (Declaración Jurada de Beneficiarios Finales) de SUNAT: datos generales y beneficiarios, con todos los catálogos. Offline y privado.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311233d'/%3E%3Crect x='22' y='29' width='56' height='10' rx='5' fill='%23E0A526'/%3E%3Crect x='45' y='30' width='10' height='47' rx='3' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#11233D;--navy2:#0B1F33;--gold:#E0A526;--gold2:#C98F1C;--ink:#0B1F33;--paper:#F4F6F9;--card:#fff;--line:#E3E9F1;--mute:#5B6573;--green:#1a9e54;--red:#C0392B;--teal:#0E7C86;--shadow:0 1px 2px rgba(16,35,61,.06),0 8px 24px rgba(16,35,61,.06)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 0}
+.brandrow{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:11px;background:var(--navy);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center}
+.logo i{display:block;width:22px;height:5px;border-radius:3px;background:var(--gold);position:relative}.logo i::after{content:"";position:absolute;left:8px;top:-9px;width:5px;height:23px;border-radius:3px;background:#fff}
+.brand b{font-size:15px}.brand span{display:block;font-size:12px;color:#AEBED0}
+h1{font-size:24px;margin:14px 0 4px;font-weight:800}.lead{color:#C7D2DF;margin:0;max-width:760px;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--navy2)}.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+.tab{background:transparent;border:none;color:#AEBED0;font:inherit;font-weight:600;padding:13px 16px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+main{padding:22px 0 70px}.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 2px;font-size:19px}.card .sub{color:var(--mute);margin:0 0 14px;font-size:13.5px}
+.grid{display:grid;gap:12px}@media(min-width:720px){.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:1fr 1fr 1fr 1fr}}
+label{display:block;font-size:12px;color:var(--mute);font-weight:600;margin:0 0 4px}
+label .req{color:var(--red)}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--gold)}input:disabled,select:disabled{background:#EEF1F5;color:#97a1ad}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+legend{font-weight:700;font-size:13px;color:var(--navy);padding:0 6px}
+.btn{border:none;border-radius:11px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--gold);color:var(--navy)}.btn.primary:hover{background:var(--gold2)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}.btn.danger{background:#fff;border:1.5px solid var(--red);color:var(--red);padding:6px 10px;border-radius:8px;font-size:12.5px}
+.btn.mini{padding:6px 10px;font-size:12.5px;border-radius:8px;background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:var(--navy);color:#fff;font-weight:600;position:sticky;top:0}
+.msg{margin-top:12px;padding:11px 13px;border-radius:10px;font-size:13.5px}.msg.ok{background:rgba(26,158,84,.1);color:var(--green);border:1px solid var(--green)}
+.msg.err{background:rgba(192,57,43,.08);color:var(--red);border:1px solid var(--red)}
+.src{font-size:11.5px;color:#8792a3;margin-top:8px}
+footer{background:var(--navy);color:#C7D2DF;padding:20px 0;font-size:13px}.footer2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa{display:inline-flex;gap:7px;background:var(--gold);color:var(--navy);font-weight:700;padding:9px 14px;border-radius:11px;text-decoration:none}
+.pill{display:inline-block;background:rgba(224,165,38,.14);color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-left:8px}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="brandrow"><span class="logo"><i></i></span><span class="brand"><b>BCZM Soluciones Contables</b><span>Herramienta gratuita</span></span></div>
+ <h1>FV3800 · Declaración de Beneficiarios Finales <span class="pill">Gratis</span></h1>
+ <p class="lead">Genera los archivos TXT del Formulario Virtual 3800 (datos generales y beneficiarios) tal como el utilitario de SUNAT, con todos los catálogos. Funciona sin internet; tus datos no salen de tu equipo.</p>
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs">
+ <button class="tab" data-p="dg" aria-selected="true">1 · Datos generales</button>
+ <button class="tab" data-p="ben" aria-selected="false">2 · Beneficiarios</button>
+ <button class="tab" data-p="gen" aria-selected="false">3 · Generar TXT</button>
+ <button class="tab" data-p="guia" aria-selected="false">Guía</button>
+</div></nav>
+<main><div class="wrap">
+
+<section class="panel on" id="p-dg"><div class="card">
+ <h2>Datos generales de la declaración</h2>
+ <p class="sub">Completa la cabecera. Los campos con <span style="color:var(--red)">*</span> son obligatorios.</p>
+ <div class="grid c3">
+   <div><label>RUC <span class="req">*</span></label><input id="dgRuc" maxlength="11" inputmode="numeric" placeholder="11 dígitos"></div>
+   <div><label>Periodo (año) <span class="req">*</span></label><select id="dgPeriodo"></select></div>
+   <div><label>Mes</label><select id="dgMes"></select></div>
+ </div>
+ <div class="grid c3">
+   <div><label>Tipo de entidad <span class="req">*</span></label><select id="dgTipEnt"></select></div>
+   <div><label>Tipo de ente jurídico</label><select id="dgTipEntJur" disabled></select></div>
+   <div><label>Descripción del tipo de ente jurídico</label><input id="dgDesTipEntJur" maxlength="100" disabled></div>
+ </div>
+ <div class="grid c2">
+   <div><label>Nro. TIN</label><input id="dgTIN" maxlength="30"></div>
+   <div><label>Razón social <span class="req">*</span></label><input id="dgRasZoc" maxlength="200"></div>
+ </div>
+ <div class="grid c3">
+   <div><label>País de constitución</label><select id="dgPais"></select></div>
+   <div><label>Celular</label><input id="dgCelular" maxlength="20"></div>
+   <div><label>Correo electrónico</label><input id="dgMail" maxlength="100"></div>
+ </div>
+ <div class="grid c3">
+   <div><label>¿Va a adjuntar archivos complementarios?</label><select id="dgArcCom"></select></div>
+   <div><label>¿Rectifica o sustituye una declaración anterior?</label><select id="dgRecSus"></select></div>
+   <div><label>Nro. de orden de la declaración anterior</label><input id="dgNumOrd" maxlength="10" inputmode="numeric" disabled></div>
+ </div>
+ <div id="dgMsg"></div>
+</div></section>
+
+<section class="panel" id="p-ben"><div class="card">
+ <h2>Agregar beneficiario</h2>
+ <p class="sub">Completa los datos y pulsa “Agregar”. Algunos campos se habilitan según lo que elijas (igual que el utilitario).</p>
+
+ <fieldset><legend>Identificación</legend>
+   <div class="grid c3">
+     <div><label>Rol <span class="req">*</span></label><select id="bRol"></select></div>
+     <div><label>¿Es residente? <span class="req">*</span></label><select id="bRes"></select></div>
+     <div><label>Relación con la PJ / ente jurídico</label><select id="bRelCon"></select></div>
+   </div>
+   <div class="grid c3">
+     <div><label>Tipo de documento <span class="req">*</span></label><select id="bTipDoc"></select></div>
+     <div><label>Número de documento <span class="req">*</span></label><input id="bNumDoc" maxlength="20"></div>
+     <div><label>Nacionalidad</label><select id="bNac"></select></div>
+   </div>
+   <div><label>Nombres y apellidos / Razón social <span class="req">*</span></label><input id="bNomApe" maxlength="200"></div>
+ </fieldset>
+
+ <fieldset><legend>Residencia y contacto</legend>
+   <div class="grid c3">
+     <div><label>País de residencia</label><select id="bPaiRes"></select></div>
+     <div><label>Fecha de nacimiento</label><input id="bFecNac" type="date"></div>
+     <div><label>Teléfono</label><input id="bTel" maxlength="20"></div>
+   </div>
+   <div class="grid c2">
+     <div><label>Domicilio</label><input id="bDom" maxlength="200"></div>
+     <div><label>Correo electrónico</label><input id="bCorEle" maxlength="100"></div>
+   </div>
+ </fieldset>
+
+ <fieldset><legend>Estado civil / cónyuge</legend>
+   <div class="grid c3">
+     <div><label>Estado civil</label><select id="bEstCiv"></select></div>
+     <div><label>Nro. doc. del cónyuge</label><input id="bNroDocCon" maxlength="20" disabled></div>
+     <div><label>Régimen patrimonial del cónyuge</label><select id="bRegPatCon" disabled></select></div>
+   </div>
+ </fieldset>
+
+ <fieldset><legend>Propiedad / titularidad</legend>
+   <div class="grid c4">
+     <div><label>Tipo de propiedad</label><select id="bTipPro"></select></div>
+     <div><label>Relación / parentesco con mandatario</label><select id="bRelParConMan" disabled></select></div>
+     <div><label>Tipo doc. del titular</label><select id="bTipDocTit" disabled></select></div>
+     <div><label>Nro. doc. del titular</label><input id="bNumDocTit" maxlength="20" disabled></div>
+   </div>
+ </fieldset>
+
+ <fieldset><legend>Condición / control y ente jurídico</legend>
+   <div class="grid c3">
+     <div><label>Tipo de condición (control)</label><select id="bTipCon"></select></div>
+     <div><label>Descripción del tipo de condición</label><input id="bDesTipCon" maxlength="100"></div>
+     <div><label>Composición del ente jurídico</label><select id="bComEntJur"></select></div>
+   </div>
+ </fieldset>
+
+ <fieldset><legend>Valores / participación</legend>
+   <div class="grid c4">
+     <div><label>Tipo de valor</label><select id="bTipVal"></select></div>
+     <div><label>Nro. de valores</label><input id="bNumVal" maxlength="20" inputmode="numeric"></div>
+     <div><label>% de participación</label><input id="bPorPar" maxlength="10" inputmode="decimal"></div>
+     <div><label>Valor unitario nominal</label><input id="bValUniNom" maxlength="20" inputmode="decimal"></div>
+   </div>
+   <div class="grid c4">
+     <div><label>Tipo de acción (texto, máx. 30)</label><input id="bTipAcc" maxlength="30"></div>
+     <div><label>Fecha de cierre</label><input id="bFecCie" type="date"></div>
+     <div><label>Lugar de depósito / custodia</label><input id="bLugDepCus" maxlength="100"></div>
+     <div><label>Fecha de presentación</label><input id="bFecPre" type="date"></div>
+   </div>
+ </fieldset>
+
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn primary" onclick="addBen()">➕ Agregar beneficiario</button>
+   <button class="btn ghost" onclick="limpiarBen()">Limpiar</button>
+ </div>
+ <div id="benMsg"></div>
+</div>
+<div class="card">
+ <h2>Beneficiarios agregados (<span id="benCount">0</span>)</h2>
+ <div class="tablewrap"><table id="benTable"><thead><tr><th>#</th><th>Rol</th><th>Doc</th><th>Número</th><th>Nombres</th><th>Relación</th><th>Prop.</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="panel" id="p-gen"><div class="card">
+ <h2>Generar archivos TXT</h2>
+ <p class="sub">Genera los dos TXT del FV3800, con el mismo formato y nombre del utilitario de SUNAT.</p>
+ <button class="btn primary" onclick="generar()">Generar y descargar TXT</button>
+ <div id="genMsg"></div>
+ <div class="src">Se descargan dos archivos UTF-8 delimitados por “|”: <b>FV3800_&lt;periodo&gt;&lt;mes&gt;_&lt;RUC&gt;_CT_&lt;fecha&gt;_&lt;hora&gt;.txt</b> (datos generales) y <b>…_GE_…txt</b> (beneficiarios). Son los mismos planos que arma el Excel antes de comprimir/encriptar. Para presentar en SUNAT, impórtalos en el Formulario Virtual 3800 (o, si tu proceso exige el .zip encriptado, ese último paso se hace con el utilitario oficial).</div>
+</div>
+<div class="card">
+ <h2>Vista previa del TXT</h2>
+ <div class="grid c2">
+   <div><label>Datos generales (_CT_)</label><textarea id="prevCT" rows="4" readonly style="font-family:monospace;font-size:12px"></textarea></div>
+   <div><label>Beneficiarios (_GE_)</label><textarea id="prevGE" rows="4" readonly style="font-family:monospace;font-size:12px"></textarea></div>
+ </div>
+</div></section>
+
+<section class="panel" id="p-guia"><div class="card">
+ <h2>Cómo usarla</h2>
+ <p class="sub">En 3 pasos.</p>
+ <ol style="color:var(--mute);font-size:14px;line-height:1.7">
+   <li><b>Datos generales:</b> llena la cabecera (RUC, periodo, tipo de entidad, razón social, etc.).</li>
+   <li><b>Beneficiarios:</b> agrega uno por uno. Los campos se habilitan solos según rol, estado civil y tipo de propiedad, igual que el utilitario.</li>
+   <li><b>Generar TXT:</b> descarga los dos planos (_CT_ y _GE_) e impórtalos en el FV3800 de SUNAT.</li>
+ </ol>
+ <p class="src">Herramienta de apoyo; verifica siempre contra el utilitario e instrucciones oficiales de SUNAT. Las fechas de nacimiento se exportan en formato AAAA/MM/DD.</p>
+</div></section>
+
+</div></main>
+<footer><div class="wrap footer2">
+ <div><b style="color:#fff">BCZM Soluciones Contables SAC</b><br>Herramienta gratuita · offline · tus datos no salen de tu equipo</div>
+ <div style="text-align:right"><a class="wa" href="https://wa.me/51934760023" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
+</div></footer>
+<script>
+"use strict";
+const CAT={"rol": [["01", "Representante Legal"], ["02", "Beneficiario Final de Propiedad"], ["03", "Beneficiario Final de Control"], ["04", "Beneficiario Final Administrativo Superior"], ["05", "Ente Jurídico"]], "res": [["1", "Es Residente"], ["0", "No es Residente"]], "doc": [["01", "DNI"], ["04", "Carné de Extranjería"], ["06", "RUC"], ["07", "Pasaporte"], ["08", "TIN"], ["09", "ID"]], "estciv": [["01", "Soltero(a)"], ["02", "Casado(a)"], ["03", "Viudo(a)"], ["04", "Divorciado(a)"], ["05", "Unión de Hecho"]], "regpat": [["01", "Sociedad de Gananciales"], ["02", "Separación de Patrimonios"], ["03", "Unión de Hecho"]], "tippro": [["01", "Directa"], ["02", "Indirecta Parentesco"], ["03", "Indirecta Cadena de Titularidad"], ["04", "Indirecta Mandato o Acto Jurídico"]], "relcon": [["01", "Director"], ["02", "Director Ejecutivo"], ["03", "Director General"], ["04", "Tercero No Vinculado"], ["05", "Gerente General"], ["06", "Gerente"], ["07", "Sub Gerente"], ["08", "Gerente Financiero"], ["09", "Gerente De Operaciones"], ["10", "Gerente Titular"], ["11", "Gerente Ejecutivo"], ["12", "Gerente De Ventas"], ["13", "Gerente Comercial"], ["14", "Gerente Adjunto"], ["15", "Gerente De Comercialización"], ["16", "Gerente Técnico"], ["17", "Gerente De Finanzas"], ["18", "Gerente Administrativo"], ["19", "Asesor"], ["20", "Gestor"], ["21", "Presidente"], ["22", "Presidente Directorio"], ["23", "Presidente Ejecutivo"], ["24", "Apoderado"], ["25", "Socio"], ["26", "Liquidador"], ["27", "Secretario"], ["28", "Vicepresidente"], ["29", "Tesorero"], ["30", "Accionista"], ["31", "Contador"], ["32", "Abogado"], ["33", "Propietario"], ["34", "Vocal"], ["35", "Heredero"], ["36", "Socio Administrador"], ["37", "Albacea"], ["38", "Decano"], ["39", "Tutor"], ["40", "Administrador"], ["41", "Titular"], ["42", "Alcalde"], ["43", "Promotor"], ["44", "Rector"]], "tipcon": [["01", "Directo"], ["02", "Indirecto"]], "comentjur": [["01", "Fideicomitente"], ["02", "Fiduciario"], ["03", "Fideicomisario"], ["04", "Partícipe"], ["05", "Inversionista"], ["06", "Beneficiario"], ["07", "Trustee o Administrador"], ["08", "Constituyente o Settlor"], ["09", "Protector o Administrador"]], "tipval": [["01", "Acciones"], ["02", "Participaciones"], ["03", "Derechos"]], "tipent": [["01", "Persona Jurídica"], ["02", "Ente Jurídico"]], "tipentjur": [["01", "Fondo de Inversión"], ["02", "Fideicomiso"], ["03", "Trust"], ["04", "Otros Entes Jurídicos"]], "relpar_prop": [["01", "Padre"], ["02", "Madre"], ["03", "Hermano(a)"], ["04", "Abuelo(a)"], ["05", "Nieto(a)"], ["06", "Padres Del Cónyuge"], ["07", "Hijos Del Cónyuge"], ["08", "Pareja De Unión De Hecho"], ["09", "Titular"]], "relpar_mand": [["09", "Titular"], ["10", "Mandatario"]], "paises": [["AF", "Afghanistan"], ["AX", "Åland Islands"], ["AL", "Albania"], ["DZ", "Algeria"], ["AS", "American Samoa"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AQ", "Antarctica"], ["AG", "Antigua And Barbuda"], ["AR", "Argentina"], ["AM", "Armenia"], ["AW", "Aruba"], ["AT", "Austria"], ["AU", "Australia"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgium"], ["BZ", "Belize"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BT", "Bhutan"], ["BO", "Bolivia"], ["BA", "Bosnia And Herzegovina"], ["BW", "Botswana"], ["BV", "Bouvet Island"], ["BR", "Brazil"], ["IO", "British Indian Ocean Territory"], ["BN", "Brunei Darussalam"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["KH", "Cambodia"], ["CM", "Cameroon"], ["CA", "Canada"], ["CV", "Cape Verde"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["TD", "Chad"], ["CL", "Chile"], ["CN", "China"], ["CX", "Christmas Island"], ["CC", "Cocos (Keeling) Islands"], ["CO", "Colombia"], ["KM", "Comoros"], ["CG", "Congo"], ["CD", "Congo, The Democratic Republic Of The"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["CI", "Côte D'Ivoire"], ["HR", "Croatia"], ["CU", "Cuba"], ["CY", "Cyprus"], ["CZ", "Czech Republic"], ["DK", "Denmark"], ["DJ", "Djibouti"], ["DM", "Dominica"], ["DO", "Dominican Republic"], ["EC", "Ecuador"], ["EG", "Egypt"], ["SV", "El Salvador"], ["GQ", "Equatorial Guinea"], ["ER", "Eritrea"], ["EE", "Estonia"], ["ET", "Ethiopia"], ["FK", "Falkland Islands (Malvinas)"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["TF", "French Southern Territories"], ["GA", "Gabon"], ["GM", "Gambia"], ["GG", "Guernsey"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Granada"], ["GP", "Guadeloupe"], ["GU", "Guam"], ["GT", "Guatemala"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HM", "Heard Island And Mcdonald Islands"], ["VA", "Holy See (Vatican City State)"], ["HN", "Honduras"], ["HK", "Hong Kong"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IM", "Isle Of Man"], ["IR", "Iran, Islamic Republic Of"], ["IQ", "Iraq"], ["IE", "Ireland"], ["IL", "Israel"], ["IT", "Italy"], ["JM", "Jamaica"], ["JP", "Japan"], ["JE", "Jersey"], ["JO", "Jordan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KI", "Kiribati"], ["KP", "Korea, Democratic People'S Republic Of"], ["KR", "Korea, Republic Of"], ["KW", "Kuwait"], ["KG", "Kyrgyzstan"], ["LA", "Lao People'S Democratic Republic"], ["LV", "Latvia"], ["LB", "Lebanon"], ["LS", "Lesotho"], ["LR", "Liberia"], ["LY", "Libyan Arab Jamahiriya"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macao"], ["MK", "Macedonia, The Former Yugoslav Republic Of"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MH", "Marshall Islands"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["FM", "Micronesia, Federated States Of"], ["MD", "Moldova, Republic Of"], ["MC", "Monaco"], ["MN", "Mongolia"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["AN", "Netherlands Antilles"], ["NC", "New Caledonia"], ["NZ", "New Zealand"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["NU", "Niue"], ["NF", "Norfolk Island"], ["MP", "Northern Mariana Islands"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PW", "Palau"], ["PS", "Palestinian Territory, Occupied"], ["PA", "Panama"], ["PG", "Papua New Guinea"], ["PY", "Paraguay"], ["PE", "Perú"], ["PH", "Philippines"], ["PN", "Pitcairn"], ["PL", "Poland"], ["PT", "Portugal"], ["PR", "Puerto Rico"], ["QA", "Qatar"], ["RE", "Réunion"], ["RO", "Romania"], ["RU", "Russian Federation"], ["RW", "Rwanda"], ["SH", "Saint Helena"], ["KN", "Saint Kitts And Nevis"], ["LC", "Saint Lucia"], ["PM", "Saint Pierre And Miquelon"], ["VC", "Saint Vincent And The Grenadines"], ["WS", "Samoa"], ["SM", "San Marino"], ["ST", "Sao Tome And Principe"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["CS", "Serbia And Montenegro"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["SB", "Solomon Islands"], ["SO", "Somalia"], ["ZA", "South Africa"], ["GS", "South Georgia And The South Sandwich Islands"], ["ES", "Spain"], ["LK", "Sri Lanka"], ["SD", "Sudan"], ["SR", "Suriname"], ["SJ", "Svalbard And Jan Mayen"], ["SZ", "Swaziland"], ["SE", "Sweden"], ["CH", "Switzerland"], ["SY", "Syrian Arab Republic"], ["TW", "Taiwan, Province Of China"], ["TJ", "Tajikistan"], ["TZ", "Tanzania, United Republic Of"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TK", "Tokelau"], ["TO", "Tonga"], ["TT", "Trinidad And Tobago"], ["TN", "Tunisia"], ["TR", "Turkey"], ["TM", "Turkmenistan"], ["TC", "Turks And Caicos Islands"], ["TV", "Tuvalu"], ["UG", "Uganda"], ["UA", "Ukraine"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UM", "United States Minor Outlying Islands"], ["UY", "Uruguay"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VE", "Venezuela"], ["VN", "Viet Nam"], ["VG", "Virgin Islands, British"], ["VI", "Virgin Islands, U.S."], ["WF", "Wallis And Futuna"], ["EH", "Western Sahara"], ["YE", "Yemen"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"], ["OT", "Otros Territorios De Baja O Nula Imposicion"]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function opts(arr,blank){let h=blank?'<option value=""></option>':'';for(const[c,d] of arr)h+=`<option value="${c}">${c} | ${d}</option>`;return h;}
+function fillPais(sel){let h='<option value=""></option>';for(const[c,n] of CAT.paises)h+=`<option value="${c}">${n} (${c})</option>`;sel.innerHTML=h;}
+
+// init selects
+$('dgTipEnt').innerHTML=opts(CAT.tipent,true);
+$('dgTipEntJur').innerHTML=opts(CAT.tipentjur,true);
+$('dgArcCom').innerHTML='<option value="0">No</option><option value="1">Sí</option>';
+$('dgRecSus').innerHTML='<option value="0">No</option><option value="1">Sí</option>';
+fillPais($('dgPais'));
+let y='';for(let a=2018;a<=2028;a++)y+=`<option value="${a}">${a}</option>`;$('dgPeriodo').innerHTML=y;$('dgPeriodo').value='2024';
+let mm='<option value="00">— (anual)</option>';for(let i=1;i<=12;i++){const v=String(i).padStart(2,'0');mm+=`<option value="${v}">${v}</option>`;}$('dgMes').innerHTML=mm;
+$('bRol').innerHTML=opts(CAT.rol,true);
+$('bRes').innerHTML=opts(CAT.res,true);
+$('bTipDoc').innerHTML=opts(CAT.doc,true);
+$('bRelCon').innerHTML=opts(CAT.relcon,true);
+fillPais($('bNac'));fillPais($('bPaiRes'));
+$('bEstCiv').innerHTML=opts(CAT.estciv,true);
+$('bRegPatCon').innerHTML=opts(CAT.regpat,true);
+$('bTipPro').innerHTML=opts(CAT.tippro,true);
+$('bTipDocTit').innerHTML=opts(CAT.doc,true);
+$('bTipCon').innerHTML=opts(CAT.tipcon,true);
+$('bComEntJur').innerHTML=opts(CAT.comentjur,true);
+$('bTipVal').innerHTML=opts(CAT.tipval,true);
+
+// tabs
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$('p-'+b.dataset.p).classList.add('on');
+ if(b.dataset.p==='gen')preview();window.scrollTo({top:0,behavior:'smooth'});});
+
+// ---- lógica condicional ----
+$('dgTipEnt').onchange=()=>{const ej=$('dgTipEnt').value==='02';$('dgTipEntJur').disabled=!ej;if(!ej){$('dgTipEntJur').value='';$('dgDesTipEntJur').value='';$('dgDesTipEntJur').disabled=true;}};
+$('dgTipEntJur').onchange=()=>{const otros=$('dgTipEntJur').value==='04';$('dgDesTipEntJur').disabled=!otros;if(!otros)$('dgDesTipEntJur').value='';};
+$('dgRecSus').onchange=()=>{const s=$('dgRecSus').value==='1';$('dgNumOrd').disabled=!s;if(!s)$('dgNumOrd').value='';};
+$('bEstCiv').onchange=()=>{const v=$('bEstCiv').value;const casado=(v==='02'||v==='05');$('bNroDocCon').disabled=!casado;$('bRegPatCon').disabled=!casado;if(!casado){$('bNroDocCon').value='';$('bRegPatCon').value='';}};
+$('bTipPro').onchange=()=>{const v=$('bTipPro').value;const rp=$('bRelParConMan');
+ if(v==='02'){rp.disabled=false;rp.innerHTML=opts(CAT.relpar_prop,true);}
+ else if(v==='04'){rp.disabled=false;rp.innerHTML=opts(CAT.relpar_mand,true);}
+ else{rp.disabled=true;rp.innerHTML='<option value=""></option>';}
+ rp.value='';docTit();};
+$('bRelParConMan').onchange=docTit;
+function docTit(){const r=$('bRelParConMan').value;const hab=(r&&r!=='09');
+ $('bTipDocTit').disabled=!hab;$('bNumDocTit').disabled=!hab;if(!hab){$('bTipDocTit').value='';$('bNumDocTit').value='';}}
+
+// ---- beneficiarios ----
+let BEN=[];
+const BF=['bRol','bRes','bTipDoc','bNumDoc','bNomApe','bPaiRes','bFecNac','bNac','bDom','bRelCon','bTel','bCorEle','bEstCiv','bNroDocCon','bRegPatCon','bTipPro','bRelParConMan','bTipDocTit','bNumDocTit','bTipCon','bDesTipCon','bComEntJur','bTipVal','bNumVal','bPorPar','bValUniNom','bTipAcc','bFecCie','bLugDepCus','bFecPre'];
+function getBen(){const o={};for(const id of BF)o[id]=($(id).value||'').trim();return o;}
+function addBen(){
+ const o=getBen();
+ const falta=[];if(!o.bRol)falta.push('Rol');if(!o.bRes)falta.push('Residente');if(!o.bTipDoc)falta.push('Tipo de documento');if(!o.bNumDoc)falta.push('Número de documento');if(!o.bNomApe)falta.push('Nombres y apellidos');
+ for(const id of BF){if(o[id].includes('|')){$('benMsg').innerHTML='<div class="msg err">Ningún campo puede contener el carácter “|”. Corrige: '+id+'.</div>';return;}}
+ if(falta.length){$('benMsg').innerHTML='<div class="msg err">Faltan campos obligatorios: '+falta.join(', ')+'.</div>';return;}
+ BEN.push(o);renderBen();limpiarBen();
+ $('benMsg').innerHTML='<div class="msg ok">Beneficiario agregado ('+BEN.length+').</div>';
+}
+function limpiarBen(){for(const id of BF)$(id).value='';$('bRelParConMan').disabled=true;$('bTipDocTit').disabled=true;$('bNumDocTit').disabled=true;$('bNroDocCon').disabled=true;$('bRegPatCon').disabled=true;}
+function delBen(i){BEN.splice(i,1);renderBen();}
+function renderBen(){
+ $('benCount').textContent=BEN.length;
+ const nom=(arr,c)=>{const f=CAT[arr].find(x=>x[0]===c);return f?f[1]:'';};
+ $('benTable').querySelector('tbody').innerHTML=BEN.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.bRol)} ${esc(nom('rol',o.bRol))}</td><td>${esc(o.bTipDoc)}</td><td>${esc(o.bNumDoc)}</td><td>${esc(o.bNomApe)}</td><td>${esc(o.bRelCon)}</td><td>${esc(o.bTipPro)}</td><td><button class="btn danger" onclick="delBen(${i})">Quitar</button></td></tr>`).join('');
+}
+
+// ---- generar TXT ----
+function fnac(v){if(!v)return '';const p=v.split('-');return p.length===3?`${p[0]}/${p[1]}/${p[2]}`:v;}
+function lineaCT(){
+ const g=id=>($(id).value||'').trim();
+ const f=[g('dgRuc'),g('dgPeriodo')+g('dgMes'),g('dgTipEnt'),g('dgTipEntJur'),g('dgDesTipEntJur'),g('dgTIN'),g('dgRasZoc'),g('dgPais'),g('dgCelular'),g('dgMail'),g('dgArcCom'),g('dgRecSus'),g('dgNumOrd')];
+ return f.join('|');
+}
+function lineaGE(o){
+ const f=[o.bRol,o.bRes,o.bTipDoc,o.bNumDoc,o.bNomApe,o.bPaiRes,fnac(o.bFecNac),o.bNac,o.bDom,o.bRelCon,o.bTel,o.bCorEle,o.bEstCiv,o.bNroDocCon,o.bRegPatCon,o.bTipPro,o.bRelParConMan,o.bTipDocTit,o.bNumDocTit,o.bTipCon,o.bDesTipCon,o.bComEntJur,o.bTipVal,o.bNumVal,o.bPorPar,o.bValUniNom,o.bTipAcc,fnac(o.bFecCie),o.bLugDepCus,fnac(o.bFecPre)];
+ return f.join('|');
+}
+function preview(){$('prevCT').value=lineaCT();$('prevGE').value=BEN.map(lineaGE).join('\n');}
+function nombreArch(tipo){
+ const ruc=($('dgRuc').value||'').trim()||'00000000000';
+ const per=($('dgPeriodo').value||'')+($('dgMes').value||'');
+ const d=new Date();const p2=n=>String(n).padStart(2,'0');
+ const fecha=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+ const hora=p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds());
+ return `FV3800_${per}_${ruc}_${tipo}_${fecha}_${hora}.txt`;
+}
+function descargar(nombre,texto){const blob=new Blob([texto],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;a.click();URL.revokeObjectURL(a.href);}
+function generar(){
+ const ruc=($('dgRuc').value||'').trim();
+ if(ruc.length!==11){$('genMsg').innerHTML='<div class="msg err">El RUC debe tener 11 dígitos.</div>';return;}
+ if(!$('dgTipEnt').value||!($('dgRasZoc').value||'').trim()){$('genMsg').innerHTML='<div class="msg err">Completa los datos generales obligatorios (tipo de entidad y razón social).</div>';return;}
+ if($('dgRecSus').value==='1'&&!($('dgNumOrd').value||'').trim()){$('genMsg').innerHTML='<div class="msg err">Si rectifica/sustituye, ingresa el Nro. de orden de la declaración anterior.</div>';return;}
+ if(!BEN.length){$('genMsg').innerHTML='<div class="msg err">Agrega al menos un beneficiario.</div>';return;}
+ preview();
+ descargar(nombreArch('CT'),lineaCT());
+ setTimeout(()=>descargar(nombreArch('GE'),BEN.map(lineaGE).join('\r\n')),300);
+ $('genMsg').innerHTML='<div class="msg ok">Se generaron los dos archivos TXT ('+BEN.length+' beneficiario(s)). Revísalos e impórtalos en el FV3800.</div>';
+}
+</script>
+</body></html>
