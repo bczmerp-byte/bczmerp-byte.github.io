@@ -3,6 +3,11 @@
  "items": [
   {
    "fecha": "2026-12-17",
+   "texto": "Nuevo módulo Pro: Generador TXT de RH (4ta) — de SUNAT a los .4ta y .ps4 del PDT PLAME",
+   "link": "rh-plame.html"
+  },
+  {
+   "fecha": "2026-12-17",
    "texto": "Ahora gratis: Carga masiva PLAME (de tu Excel a los TXT del PDT), sin licencia",
    "link": "carga-masiva-plame.html"
   },
