@@ -2,6 +2,11 @@
  "nota": "Edita este archivo para cambiar la franja de novedades del catálogo. Lo nuevo va primero.",
  "items": [
   {
+   "fecha": "2026-12-18",
+   "texto": "Por lanzamiento: TODAS las herramientas gratis. Pide tu código de activación por WhatsApp",
+   "link": "precios.html"
+  },
+  {
    "fecha": "2026-12-17",
    "texto": "Nuevo: Verificador SIRE — cruza la propuesta del SIRE (compras y ventas) con tu sistema",
    "link": "verificador-sire.html"
